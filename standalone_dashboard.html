@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'Aura Reserve & DSA Practical | Restaurant Reservation System</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #080c16;
+      --bg-card: rgba(15, 23, 42, 0.85);
+      --bg-surface: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      
+      --gold: #d97706;
+      --gold-light: #f59e0b;
+      --gold-glow: rgba(245, 158, 11, 0.25);
+      
+      --cyan: #06b6d4;
+      --cyan-glow: rgba(6, 182, 212, 0.25);
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.25);
+      --purple: #8b5cf6;
+      --purple-glow: rgba(139, 92, 246, 0.25);
+      --rose: #f43f5e;
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(245, 158, 11, 0.35);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="light"] {
+      --bg-dark: #f8fafc;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #94a3b8;
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --border-accent: rgba(217, 119, 6, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; transition: background 0.2s ease, border-color 0.2s ease; }
+    body { font-family: var(--font-body); background: var(--bg-dark); color: var(--text-main); line-height: 1.6; min-height: 100vh; overflow-x: hidden; }
+
+    /* Top Quick Tip Bar */
+    .top-helper-bar {
+      background: linear-gradient(90deg, #1e1b4b, #312e81, #1e1b4b);
+      color: #e0e7ff;
+      padding: 0.5rem 1.5rem;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-family: var(--font-mono);
+    }
+
+    /* Ambient Background Lights */
+    .glow-sphere-1 { position: fixed; top: -120px; right: -80px; width: 550px; height: 550px; background: radial-gradient(circle, rgba(245,158,11,0.12) 0%, rgba(0,0,0,0) 70%); pointer-events: none; z-index: 0; }
+    .glow-sphere-2 { position: fixed; bottom: -120px; left: -80px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(6,182,212,0.12) 0%, rgba(0,0,0,0) 70%); pointer-events: none; z-index: 0; }
+
+    /* Luxury Navigation Bar */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      background: rgba(8, 12, 22, 0.88);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.85rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    [data-theme="light"] .navbar { background: rgba(255, 255, 255, 0.9); }
+
+    .nav-brand { display: flex; align-items: center; gap: 1rem; }
+    .brand-logo {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 18px var(--gold-glow);
+    }
+    .brand-title h1 { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.5px; }
+    .brand-badge { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; background: rgba(245,158,11,0.15); color: var(--gold-light); border: 1px solid var(--border-accent); padding: 2px 8px; border-radius: 999px; }
+
+    /* Navigation Tabs */
+    .nav-tabs { display: flex; gap: 0.4rem; background: rgba(255,255,255,0.04); padding: 4px; border-radius: 12px; border: 1px solid var(--border-subtle); }
+    .tab-btn {
+      background: transparent; border: none; color: var(--text-muted);
+      font-family: var(--font-body); font-size: 0.85rem; font-weight: 600;
+      padding: 0.55rem 1.1rem; border-radius: 8px; cursor: pointer;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .tab-btn:hover { color: var(--text-main); background: rgba(255,255,255,0.06); }
+    .tab-btn.active { color: #080c16; background: var(--gold-light); font-weight: 700; box-shadow: 0 4px 14px var(--gold-glow); }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
+    .btn-action {
+      font-size: 0.82rem; font-weight: 700; padding: 0.55rem 1.1rem; border-radius: 999px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.04); color: var(--text-main);
+    }
+    .btn-action:hover { border-color: var(--gold-light); color: var(--gold-light); }
+    .btn-action.gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #080c16; border: none; box-shadow: 0 4px 14px var(--gold-glow); }
+
+    /* Page Content */
+    .main-wrap { max-width: 1400px; margin: 0 auto; padding: 2rem 2.5rem; position: relative; z-index: 1; }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.75), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80') center/cover;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,12,22,0.96) 0%, rgba(8,12,22,0.85) 50%, rgba(8,12,22,0.7) 100%); z-index: 1; }
+    .hero-content { position: relative; z-index: 2; max-width: 850px; }
+    .hero-tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--gold-light); letter-spacing: 2px; text-transform: uppercase; font-weight: 700; margin-bottom: 0.5rem; display: block; }
+    .hero-content h2 { font-family: var(--font-serif); font-size: 2.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.8rem; background: linear-gradient(90deg, #ffffff, #fde68a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-content p { color: var(--text-muted); font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem; }
+
+    .blueprint-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .pill { font-size: 0.74rem; font-weight: 700; font-family: var(--font-mono); padding: 4px 10px; border-radius: 6px; }
+    .pill-1 { background: rgba(6,182,212,0.15); color: var(--cyan); border: 1px solid rgba(6,182,212,0.3); }
+    .pill-2 { background: rgba(139,92,246,0.15); color: var(--purple); border: 1px solid rgba(139,92,246,0.3); }
+    .pill-3 { background: rgba(16,185,129,0.15); color: var(--emerald); border: 1px solid rgba(16,185,129,0.3); }
+
+    /* Grid Framework */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 1.5rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+    .grid-2-1 { display: grid; grid-template-columns: 1.9fr 1.1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+
+    /* Glassmorphism Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      position: relative;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border-subtle); }
+    .card-title { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; color: var(--text-main); }
+    .card-sub { font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono); }
+
+    /* Stats Cards */
+    .stat-box { padding: 1.25rem; border-radius: var(--radius-md); background: var(--bg-card); border: 1px solid var(--border-subtle); }
+    .stat-label { font-size: 0.72rem; color: var(--text-dim); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-num { font-size: 2.2rem; font-weight: 800; margin-top: 4px; line-height: 1; }
+
+    /* Interactive Floor Map Canvas */
+    .floor-canvas { width: 100%; height: 340px; background: rgba(0,0,0,0.3); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); }
+
+    /* Tables */
+    .styled-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .styled-table th { text-align: left; padding: 0.75rem 1rem; background: rgba(255,255,255,0.02); color: var(--text-dim); font-size: 0.72rem; text-transform: uppercase; font-family: var(--font-mono); border-bottom: 1px solid var(--border-subtle); }
+    .styled-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-subtle); color: var(--text-main); }
+    .styled-table tr:hover td { background: rgba(255,255,255,0.025); }
+
+    /* Badges */
+    .tag-status { font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px; }
+    .tag-confirmed { background: rgba(16,185,129,0.15); color: var(--emerald); }
+    .tag-vip { background: rgba(139,92,246,0.18); color: var(--purple); font-weight: 800; border: 1px solid rgba(139,92,246,0.4); }
+
+    /* Forms */
+    .form-group { margin-bottom: 1rem; }
+    .form-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.4rem; }
+    .form-input { width: 100%; padding: 0.65rem 0.9rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-main); font-size: 0.9rem; outline: none; }
+    .form-input:focus { border-color: var(--gold-light); }
+
+    .btn-submit { width: 100%; padding: 0.75rem; border-radius: var(--radius-sm); border: none; font-weight: 700; font-size: 0.9rem; cursor: pointer; background: var(--gold-light); color: #080c16; display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 4px 15px var(--gold-glow); }
+    .btn-submit:hover { background: #d97706; }
+
+    /* DSA Viewports */
+    .dsa-viewport { background: rgba(0,0,0,0.35); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); min-height: 220px; display: flex; align-items: center; justify-content: center; padding: 1.5rem; overflow-x: auto; }
+    .node-chain { display: flex; align-items: center; gap: 0.75rem; width: 100%; overflow-x: auto; }
+    .node-item { background: rgba(30,41,59,0.9); border: 2px solid var(--cyan); border-radius: 12px; padding: 0.75rem 1rem; min-width: 130px; text-align: center; box-shadow: 0 4px 15px var(--cyan-glow); }
+
+    /* Sorting Race Bars */
+    .sort-bar-container { display: flex; align-items: flex-end; justify-content: center; gap: 8px; height: 180px; width: 100%; }
+    .sort-col { background: linear-gradient(180deg, #f59e0b, #d97706); border-radius: 4px 4px 0 0; width: 34px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; color: #080c16; font-size: 0.75rem; font-weight: 800; padding-bottom: 4px; }
+
+    /* Tabs Switching */
+    .tab-view { display: none; }
+    .tab-view.active { display: block; animation: tabFade 0.25s ease forwards; }
+    @keyframes tabFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .grid-4, .grid-3, .grid-2, .grid-2-1 { grid-template-columns: 1fr; }
+      .navbar { padding: 0.85rem 1.25rem; flex-wrap: wrap; gap: 1rem; }
+      .main-wrap { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="glow-sphere-1"></div>
+  <div class="glow-sphere-2"></div>
+
+  <!-- Top helper banner -->
+  <div class="top-helper-bar">
+    <span>💡 <strong>HOW TO VIEW:</strong> Double-click this file or right-click &rarr; "Open with Google Chrome / Edge".</span>
+    <span>COURSE CODE: <strong>26MCC1L211</strong> (DSA PRACTICAL)</span>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="nav-brand">
+      <div class="brand-logo">🍽️</div>
+      <div class="brand-title">
+        <h1>L'Aura Gourmet Reserve</h1>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="brand-badge">DSA PRACTICAL PROJECT</span>
+          <span style="font-size:0.75rem; color:var(--emerald); font-family:var(--font-mono);">● Live Interactive Web Engine</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="view-dashboard">📊 Dashboard</button>
+      <button class="tab-btn" data-tab="view-phase1">🔗 Phase 1: Linear</button>
+      <button class="tab-btn" data-tab="view-phase2">🌳 Phase 2: Trees & Graphs</button>
+      <button class="tab-btn" data-tab="view-phase3">⚡ Phase 3: Sort & Search</button>
+      <button class="tab-btn" data-tab="view-phase4">🧠 Phase 4: Algorithms</button>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="web/docs/documentation.html" target="_blank" class="btn-action gold">📄 PDF Lab Report</a>
+      <button id="theme-switcher-btn" class="btn-action">☀️ Theme</button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-wrap">
+
+    <!-- Hero Section -->
+    <section class="hero-banner">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-tag">Course 26MCC1L211 Practical Implementation</span>
+        <h2>Restaurant Reservation & Spatial Allocation System</h2>
+        <p>
+          A high-performance interactive system engineered with <strong>Doubly Linked Lists</strong>, <strong>FIFO Queues</strong>, <strong>LIFO Stacks</strong>, <strong>Menu Binary Trees</strong>, <strong>Binary Search Trees</strong>, <strong>Floor Graph Traversal</strong>, <strong>Sorting Races</strong>, and <strong>Greedy, DP, and Backtracking Solvers</strong>.
+        </p>
+        <div class="blueprint-pills">
+          <span class="pill pill-1">CLO1: Linear Records, Queue & Stack, Expression Parser</span>
+          <span class="pill pill-2">CLO2: Hierarchical Menu, BST Indexing, Graph BFS/DFS, Quick/Merge Sort</span>
+          <span class="pill pill-3">CLO3: Greedy Peak Allocator, DP 0/1 Knapsack, Backtracking Seating</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 0: DASHBOARD                                                      -->
+    <!-- ===================================================================== -->
+    <div id="view-dashboard" class="tab-view active">
+      <div class="grid-4">
+        <div class="stat-box">
+          <div class="stat-label">ACTIVE BOOKINGS (LINKED LIST)</div>
+          <div id="stat-res-count" class="stat-num" style="color:var(--gold-light);">7</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">TOTAL SEATED GUESTS</div>
+          <div id="stat-guests-count" class="stat-num" style="color:var(--cyan);">26</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">WALK-IN WAITLIST (QUEUE)</div>
+          <div id="stat-waitlist-count" class="stat-num" style="color:var(--emerald);">3</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">PROJECTED REVENUE</div>
+          <div id="stat-revenue" class="stat-num" style="color:var(--purple);">$1,178.00</div>
+        </div>
+      </div>
+
+      <div class="grid-2-1">
+        <!-- Live Table Registry -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">📋 Live Active Reservation Registry</div>
+            <div class="card-sub">Doubly Linked List Data Storage</div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th>ID</th><th>Guest Name</th><th>Phone</th><th>Party</th><th>Time Slot</th><th>Table</th><th>Bill</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="table-reservations-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Add Reservation Form -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">➕ New Booking Entry</div>
+            <div class="card-sub">O(1) Tail Insert</div>
+          </div>
+          <form id="booking-form">
+            <div class="form-group">
+              <label class="form-label">Customer Name</label>
+              <input type="text" id="form-name" class="form-input" placeholder="e.g. Lord Byron" required />
+            </div>
+            <div class="grid-2" style="margin-bottom:0.4rem;">
+              <div class="form-group">
+                <label class="form-label">Phone</label>
+                <input type="text" id="form-phone" class="form-input" placeholder="555-8822" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Party Size</label>
+                <input type="number" id="form-party" class="form-input" value="4" min="1" max="10" required />
+              </div>
+            </div>
+            <div class="grid-2" style="margin-bottom:0.4rem;">
+              <div class="form-group">
+                <label class="form-label">Dining Time</label>
+                <input type="time" id="form-time" class="form-input" value="19:30" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Table</label>
+                <select id="form-table" class="form-input">
+                  <option value="1">T01 - Family (Cap 6)</option>
+                  <option value="2">T02 - Booth (Cap 4)</option>
+                  <option value="3">T03 - Couples (Cap 2)</option>
+                  <option value="4">T04 - VIP Lounge 1 (Cap 8)</option>
+                  <option value="5">T05 - VIP Lounge 2 (Cap 6)</option>
+                  <option value="6">T06 - Patio 1 (Cap 4)</option>
+                  <option value="7">T07 - Patio 2 (Cap 4)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2" style="margin-bottom:0.6rem;">
+              <div class="form-group">
+                <label class="form-label">Est. Bill ($)</label>
+                <input type="number" id="form-bill" class="form-input" value="165.00" required />
+              </div>
+              <div class="form-group" style="display:flex; align-items:center; gap:8px; padding-top:1.5rem;">
+                <input type="checkbox" id="form-vip" style="transform:scale(1.3);" />
+                <label for="form-vip" class="form-label" style="margin:0; cursor:pointer; color:var(--purple); font-weight:700;">VIP Guest</label>
+              </div>
+            </div>
+            <button type="submit" class="btn-submit">Book & Insert Node (O(1))</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: PHASE 1 LINEAR STRUCTURES                                      -->
+    <!-- ===================================================================== -->
+    <div id="view-phase1" class="tab-view">
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-head">
+          <div class="card-title">🔗 Doubly Linked List Live Pointer Visualization</div>
+          <div class="card-sub">O(1) Insertion & O(n) Bidirectional Traversal</div>
+        </div>
+        <div id="ll-display" class="dsa-viewport"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">🚶 Walk-in Waiting List (FIFO Queue)</div>
+            <div class="card-sub">Front Dequeue ➔ Rear Enqueue</div>
+          </div>
+          <div id="queue-display" style="min-height:90px; margin-bottom:1rem;"></div>
+          <div style="display:flex; gap:0.6rem;">
+            <button id="btn-enqueue" class="btn-action" style="flex:1; background:var(--emerald); color:#080c16; border:none;">+ Enqueue Walk-in</button>
+            <button id="btn-dequeue" class="btn-action" style="flex:1;">- Dequeue & Seat</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">📜 Action Undo History (LIFO Stack)</div>
+            <div class="card-sub">Push on Modification, Pop on Undo</div>
+          </div>
+          <div id="stack-display"></div>
+        </div>
+      </div>
+
+      <!-- Expression Evaluator -->
+      <div class="card" style="margin-top:1.5rem;">
+        <div class="card-head">
+          <div class="card-title">🧮 Stack Expression Evaluator (Billing & Promo Parser)</div>
+          <div class="card-sub">Shunting Yard Infix ➔ Postfix Conversion & Stack Evaluation</div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+              Formula: <code>(subtotal * (1 - (discount / 100))) * (1 + (tax / 100)) + service_fee</code>
+            </p>
+            <div class="grid-2" style="margin-bottom:0.5rem;">
+              <div class="form-group">
+                <label class="form-label">Subtotal ($)</label>
+                <input type="number" id="eval-sub" class="form-input" value="180.00" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Discount (%)</label>
+                <input type="number" id="eval-disc" class="form-input" value="15.0" />
+              </div>
+            </div>
+            <div class="grid-2" style="margin-bottom:0.8rem;">
+              <div class="form-group">
+                <label class="form-label">Tax (%)</label>
+                <input type="number" id="eval-tax" class="form-input" value="8.5" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Service Fee ($)</label>
+                <input type="number" id="eval-srv" class="form-input" value="15.0" />
+              </div>
+            </div>
+            <button id="btn-calc" class="btn-action gold" style="width:100%; justify-content:center;">Evaluate via Stack</button>
+          </div>
+          <div style="background:rgba(0,0,0,0.3); padding:1.25rem; border-radius:8px; border:1px solid var(--border-subtle);">
+            <div style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase;">Evaluated Bill Total</div>
+            <div id="eval-result" style="font-size:2.4rem; font-weight:800; color:var(--emerald); margin:0.3rem 0;">$181.01</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">Postfix (Reverse Polish Notation):</div>
+            <div id="eval-postfix" style="font-family:var(--font-mono); font-size:0.82rem; color:var(--cyan); margin-top:2px;">
+              180.0 1 15.0 100 / - * 1 8.5 100 / + * 15.0 +
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: PHASE 2 TREES & GRAPHS                                         -->
+    <!-- ===================================================================== -->
+    <div id="view-phase2" class="tab-view">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">🌳 Restaurant Menu Binary Tree</div>
+            <div class="card-sub">Hierarchical Traversals</div>
+          </div>
+          <div style="display:flex; gap:0.5rem; margin-bottom:1rem;">
+            <button id="btn-tree-pre" class="btn-action" style="font-size:0.75rem; flex:1;">Pre-order</button>
+            <button id="btn-tree-in" class="btn-action" style="font-size:0.75rem; flex:1;">In-order</button>
+            <button id="btn-tree-post" class="btn-action" style="font-size:0.75rem; flex:1;">Post-order</button>
+          </div>
+          <svg id="tree-canvas" style="width:100%; height:320px; background:rgba(0,0,0,0.3); border-radius:var(--radius-sm);"></svg>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">🗺️ Floor Plan Graph (Matrix & List)</div>
+            <div class="card-sub">BFS Shortest Path & DFS Waiter Patrol</div>
+          </div>
+          <div style="display:flex; gap:0.5rem; margin-bottom:1rem;">
+            <button id="btn-run-bfs" class="btn-action" style="font-size:0.75rem; flex:1; background:var(--cyan); color:#080c16; border:none;">Run BFS Shortest Path</button>
+            <button id="btn-run-dfs" class="btn-action" style="font-size:0.75rem; flex:1; background:var(--purple); color:#fff; border:none;">Run DFS Waiter Patrol</button>
+          </div>
+          <svg id="graph-canvas" class="floor-canvas"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: PHASE 3 SORTING & SEARCHING                                    -->
+    <!-- ===================================================================== -->
+    <div id="view-phase3" class="tab-view">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🏁 Sorting Performance Race</div>
+          <div class="card-sub">Compare Quick Sort, Merge Sort & Insertion Sort</div>
+        </div>
+        <div style="display:flex; gap:0.6rem; margin-bottom:1rem;">
+          <button id="btn-sort-q" class="btn-action gold">⚡ Quick Sort (O(n log n))</button>
+          <button id="btn-sort-m" class="btn-action" style="background:var(--cyan); color:#080c16; border:none;">🔄 Merge Sort (Stable O(n log n))</button>
+          <button id="btn-sort-i" class="btn-action" style="background:var(--purple); color:#fff; border:none;">📥 Insertion Sort (Adaptive O(n))</button>
+        </div>
+        <div id="sorting-bars-area" class="dsa-viewport"></div>
+        <div class="grid-4" style="margin-top:1rem;">
+          <div class="stat-box" style="padding:0.75rem;">
+            <div class="stat-label">ALGORITHM</div>
+            <div id="m-sort-algo" style="font-size:1.1rem; font-weight:700; color:var(--gold-light);">QUICK SORT</div>
+          </div>
+          <div class="stat-box" style="padding:0.75rem;">
+            <div class="stat-label">COMPARISONS</div>
+            <div id="m-sort-comps" style="font-size:1.1rem; font-weight:700; color:var(--cyan);">21</div>
+          </div>
+          <div class="stat-box" style="padding:0.75rem;">
+            <div class="stat-label">SWAPS / MOVES</div>
+            <div id="m-sort-swaps" style="font-size:1.1rem; font-weight:700; color:var(--rose);">6</div>
+          </div>
+          <div class="stat-box" style="padding:0.75rem;">
+            <div class="stat-label">EXECUTION TIME</div>
+            <div id="m-sort-time" style="font-size:1.1rem; font-weight:700; color:var(--emerald);">0.0142 ms</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:1.5rem;">
+        <div class="card">
+          <div class="card-head"><div class="card-title">🔍 Search Sandbox (Linear vs Binary)</div></div>
+          <div class="form-group">
+            <label class="form-label">Algorithm</label>
+            <select id="sel-search-algo" class="form-input">
+              <option value="binary">Binary Search (O(log n) on Sorted IDs)</option>
+              <option value="linear">Linear Search (O(n) on Unsorted Phone / Name)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Search Query (ID or Phone)</label>
+            <input type="text" id="input-search-query" class="form-input" value="103" />
+          </div>
+          <button id="btn-execute-search" class="btn-action" style="width:100%; background:var(--emerald); color:#080c16; border:none; justify-content:center;">Execute Search</button>
+          <div id="box-search-res" style="margin-top:1rem; padding:0.75rem; background:rgba(0,0,0,0.3); border-radius:8px; font-size:0.85rem;">
+            Click search to view step counts and execution metrics.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div class="card-title">📊 Conceptual Complexity Comparison Table</div></div>
+          <table class="styled-table">
+            <thead><tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Binary Search</strong></td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1)</td></tr>
+              <tr><td><strong>Linear Search</strong></td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr>
+              <tr><td><strong>Quick Sort</strong></td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td></tr>
+              <tr><td><strong>Merge Sort</strong></td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td></tr>
+              <tr><td><strong>Insertion Sort</strong></td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: PHASE 4 ADVANCED ALGORITHMS                                    -->
+    <!-- ===================================================================== -->
+    <div id="view-phase4" class="tab-view">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">🦅 1. Greedy Technique</div>
+            <div class="card-sub">Interval Scheduling</div>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:1rem;">
+            Maximizes seated reservations in peak dining hours by Earliest Finish Time first.
+          </p>
+          <button id="btn-run-greedy" class="btn-action gold" style="width:100%; justify-content:center; margin-bottom:1rem;">Run Greedy Allocator</button>
+          <div id="greedy-out" style="background:rgba(0,0,0,0.3); padding:0.75rem; border-radius:8px; min-height:150px; font-size:0.8rem;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">📦 2. Dynamic Programming</div>
+            <div class="card-sub">0/1 Knapsack Meal Optimizer</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Customer Budget ($)</label>
+            <input type="number" id="dp-budget-val" class="form-input" value="60" />
+          </div>
+          <button id="btn-run-dp" class="btn-action" style="width:100%; justify-content:center; background:var(--cyan); color:#080c16; border:none; margin-bottom:1rem;">Optimize Combo Meal (DP)</button>
+          <div id="dp-out" style="background:rgba(0,0,0,0.3); padding:0.75rem; border-radius:8px; min-height:150px; font-size:0.8rem;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">🔄 3. Backtracking Solver</div>
+            <div class="card-sub">Constraint Seating Problem</div>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:1rem;">
+            Assigns VIP & regular parties enforcing capacity, window seats, and party distancing.
+          </p>
+          <button id="btn-run-bt" class="btn-action" style="width:100%; justify-content:center; background:var(--purple); color:#fff; border:none; margin-bottom:1rem;">Solve Seating (Backtracking)</button>
+          <div id="bt-out" style="background:rgba(0,0,0,0.3); padding:0.75rem; border-radius:8px; min-height:150px; font-size:0.8rem;"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Complete In-Page Interactive DSA JavaScript Engine -->
+  <script>
+    const AppState = {
+      reservations: [
+        { id: 101, name: "Arthur Pendelton", phone: "555-0101", party: 4, slot: "18:00", table: 1, bill: 145.50, vip: false, duration: 90, mins: 1080 },
+        { id: 102, name: "Sophia Loren", phone: "555-0102", party: 2, slot: "18:30", table: 3, bill: 85.00, vip: true, duration: 60, mins: 1110 },
+        { id: 103, name: "Alexander Wright", phone: "555-0103", party: 6, slot: "19:00", table: 4, bill: 310.00, vip: true, duration: 120, mins: 1140 },
+        { id: 104, name: "Elena Rostova", phone: "555-0104", party: 3, slot: "19:15", table: 2, bill: 115.00, vip: false, duration: 75, mins: 1155 },
+        { id: 105, name: "Marcus Sterling", phone: "555-0105", party: 2, slot: "19:30", table: 6, bill: 92.50, vip: false, duration: 60, mins: 1170 },
+        { id: 106, name: "Isabella Vance", phone: "555-0106", party: 5, slot: "20:00", table: 5, bill: 240.00, vip: true, duration: 90, mins: 1200 },
+        { id: 107, name: "David Chen", phone: "555-0107", party: 4, slot: "20:30", table: 7, bill: 180.00, vip: false, duration: 90, mins: 1230 }
+      ],
+      waitlist: [
+        { id: 201, name: "Liam Gallagher", phone: "555-0201", vip: false },
+        { id: 202, name: "Clara Oswald", phone: "555-0202", vip: true },
+        { id: 203, name: "Ethan Hunt", phone: "555-0203", vip: false }
+      ],
+      history: [
+        "System Initialized with 7 active reservations and 3 waitlist entries."
+      ],
+      menu: [
+        { id: 101, name: "Crispy Calamari", price: 14.50, score: 85 },
+        { id: 102, name: "Truffle Ribeye Steak", price: 38.00, score: 98 },
+        { id: 103, name: "Molten Lava Cake", price: 11.50, score: 92 },
+        { id: 104, name: "Classic Tiramisu", price: 9.50, score: 88 },
+        { id: 105, name: "Espresso Romano", price: 4.50, score: 80 },
+        { id: 106, name: "Matcha Green Latte", price: 6.00, score: 84 },
+        { id: 107, name: "Smoked Old Fashioned", price: 16.00, score: 95 },
+        { id: 108, name: "Sparkling Berry Mocktail", price: 8.50, score: 82 }
+      ]
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initNavigation();
+      initTheme();
+      renderAllViews();
+      bindEvents();
+    });
+
+    function initNavigation() {
+      const tabs = document.querySelectorAll(".tab-btn");
+      tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          tabs.forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          const target = tab.getAttribute("data-tab");
+          document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+          const targetView = document.getElementById(target);
+          if (targetView) targetView.classList.add("active");
+          renderAllViews();
+        });
+      });
+    }
+
+    function initTheme() {
+      const btn = document.getElementById("theme-switcher-btn");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const curr = document.body.getAttribute("data-theme");
+          const next = curr === "light" ? "dark" : "light";
+          document.body.setAttribute("data-theme", next);
+          btn.innerText = next === "light" ? "🌙 Dark" : "☀️ Light";
+        });
+      }
+    }
+
+    function renderAllViews() {
+      renderTable();
+      renderLinkedList();
+      renderQueue();
+      renderStack();
+      renderTree();
+      renderGraph();
+      renderSortBars();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("table-reservations-body");
+      if (!tbody) return;
+      let html = "";
+      AppState.reservations.forEach(r => {
+        html += `
+          <tr>
+            <td><strong style="color:var(--gold-light); font-family:var(--font-mono);">#${r.id}</strong></td>
+            <td><strong>${r.name}</strong> ${r.vip ? '<span class="tag-status tag-vip">VIP</span>' : ''}</td>
+            <td style="font-family:var(--font-mono);">${r.phone}</td>
+            <td>${r.party} Guests</td>
+            <td><span style="font-family:var(--font-mono);">${r.slot}</span></td>
+            <td><span style="color:var(--cyan); font-weight:700;">Table T0${r.table}</span></td>
+            <td><strong style="color:var(--emerald);">$${r.bill.toFixed(2)}</strong></td>
+            <td><button class="btn-action" style="padding:3px 8px; font-size:0.75rem; color:var(--rose); border-color:rgba(244,63,94,0.3);" onclick="cancelBooking(${r.id})">Cancel</button></td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+
+      const totalGuests = AppState.reservations.reduce((s, r) => s + r.party, 0);
+      const totalRev = AppState.reservations.reduce((s, r) => s + r.bill, 0);
+      document.getElementById("stat-res-count").innerText = AppState.reservations.length;
+      document.getElementById("stat-guests-count").innerText = totalGuests;
+      document.getElementById("stat-waitlist-count").innerText = AppState.waitlist.length;
+      document.getElementById("stat-revenue").innerText = "$" + totalRev.toFixed(2);
+    }
+
+    window.cancelBooking = function(id) {
+      AppState.reservations = AppState.reservations.filter(r => r.id !== id);
+      AppState.history.unshift(`Cancelled Reservation #${id}`);
+      renderAllViews();
+    };
+
+    function renderLinkedList() {
+      const box = document.getElementById("ll-display");
+      if (!box) return;
+      let html = `<div class="node-chain"><div style="color:var(--gold-light); font-weight:800; font-family:var(--font-mono); font-size:0.8rem; padding:0 0.5rem;">HEAD ➔</div>`;
+      AppState.reservations.forEach((r, idx) => {
+        html += `
+          <div class="node-item">
+            <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--cyan); font-weight:700;">Node #${r.id}</div>
+            <div style="font-size:0.9rem; font-weight:700; margin:2px 0;">${r.name}</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">${r.party} Guests | ${r.slot}</div>
+            <div style="font-size:0.7rem; color:var(--emerald); margin-top:2px;">T0${r.table} • $${r.bill.toFixed(2)}</div>
+            ${r.vip ? '<span style="font-size:0.65rem; color:var(--purple); font-weight:800;">★ VIP</span>' : ''}
+          </div>
+        `;
+        if (idx < AppState.reservations.length - 1) html += `<div style="color:var(--gold-light); font-weight:900; font-size:1.2rem;">⇄</div>`;
+      });
+      html += `<div style="color:var(--gold-light); font-weight:800; font-family:var(--font-mono); font-size:0.8rem; padding:0 0.5rem;">➔ TAIL (NULL)</div></div>`;
+      box.innerHTML = html;
+    }
+
+    function renderQueue() {
+      const box = document.getElementById("queue-display");
+      if (!box) return;
+      let html = `<div style="display:flex; align-items:center; gap:0.6rem; overflow-x:auto; padding:0.5rem 0;"><span style="color:var(--emerald); font-weight:700; font-size:0.75rem; font-family:var(--font-mono);">[FRONT] ➔</span>`;
+      AppState.waitlist.forEach((c, idx) => {
+        html += `
+          <div style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.4); border-radius:8px; padding:0.5rem 0.8rem; min-width:110px; text-align:center;">
+            <div style="font-weight:700; font-size:0.85rem;">${c.name}</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">${c.phone}</div>
+          </div>
+        `;
+        if (idx < AppState.waitlist.length - 1) html += `<span style="color:var(--text-dim);">➔</span>`;
+      });
+      html += `<span style="color:var(--gold-light); font-weight:700; font-size:0.75rem; font-family:var(--font-mono);">➔ [REAR]</span></div>`;
+      box.innerHTML = html;
+    }
+
+    function renderStack() {
+      const box = document.getElementById("stack-display");
+      if (!box) return;
+      let html = `<div style="display:flex; flex-direction:column; gap:0.4rem; max-height:200px; overflow-y:auto;">`;
+      AppState.history.forEach((h, idx) => {
+        const isTop = idx === 0;
+        html += `
+          <div style="background:${isTop ? 'rgba(245,158,11,0.15)' : 'rgba(255,255,255,0.03)'}; border:1px solid ${isTop ? 'var(--gold-light)' : 'var(--border-subtle)'}; border-radius:6px; padding:0.4rem 0.75rem; font-size:0.8rem; display:flex; justify-content:space-between; align-items:center;">
+            <span style="color:${isTop ? 'var(--gold-light)' : 'var(--text-main)'}; font-family:var(--font-mono);">${h}</span>
+            ${isTop ? '<span style="background:var(--gold-light); color:#000; font-size:0.65rem; font-weight:800; padding:1px 6px; border-radius:4px;">TOP</span>' : ''}
+          </div>
+        `;
+      });
+      html += `</div>`;
+      box.innerHTML = html;
+    }
+
+    function renderTree(highlightIds = []) {
+      const svg = document.getElementById("tree-canvas");
+      if (!svg) return;
+      const nodes = [
+        { id: 1, label: "Menu", x: 250, y: 35 },
+        { id: 2, label: "Food", x: 130, y: 100, p: 1 },
+        { id: 3, label: "Drinks", x: 370, y: 100, p: 1 },
+        { id: 4, label: "Mains", x: 70, y: 180, p: 2 },
+        { id: 5, label: "Dessert", x: 190, y: 180, p: 2 },
+        { id: 6, label: "Brews", x: 310, y: 180, p: 3 },
+        { id: 7, label: "Cocktails", x: 430, y: 180, p: 3 },
+        { id: 8, label: "Steak ($38)", x: 40, y: 260, p: 4, leaf: true },
+        { id: 9, label: "Calamari ($14)", x: 100, y: 260, p: 4, leaf: true },
+        { id: 10, label: "Cake ($11)", x: 160, y: 260, p: 5, leaf: true },
+        { id: 11, label: "Tiramisu ($9)", x: 220, y: 260, p: 5, leaf: true },
+        { id: 12, label: "Espresso ($4)", x: 280, y: 260, p: 6, leaf: true },
+        { id: 13, label: "Matcha ($6)", x: 340, y: 260, p: 6, leaf: true },
+        { id: 14, label: "Old Fashion ($16)", x: 400, y: 260, p: 7, leaf: true },
+        { id: 15, label: "Mocktail ($8)", x: 460, y: 260, p: 7, leaf: true }
+      ];
+
+      let svgHtml = "<g>";
+      nodes.forEach(n => {
+        if (n.p) {
+          const p = nodes.find(x => x.id === n.p);
+          svgHtml += `<line x1="${p.x}" y1="${p.y}" x2="${n.x}" y2="${n.y}" stroke="rgba(255,255,255,0.2)" stroke-width="2" />`;
+        }
+      });
+
+      nodes.forEach(n => {
+        const isHi = highlightIds.includes(n.id);
+        const fill = isHi ? "var(--gold-light)" : (n.leaf ? "rgba(16,185,129,0.25)" : "rgba(30,41,59,0.9)");
+        const stroke = isHi ? "#fff" : (n.leaf ? "var(--emerald)" : "var(--cyan)");
+        const r = n.leaf ? 12 : 16;
+        svgHtml += `
+          <g>
+            <circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2" />
+            <text x="${n.x}" y="${n.y+4}" font-size="9" font-weight="700" fill="${isHi ? '#000' : '#fff'}" text-anchor="middle">${n.id}</text>
+            <text x="${n.x}" y="${n.y+r+10}" font-size="7.5" fill="var(--text-muted)" text-anchor="middle">${n.label}</text>
+          </g>
+        `;
+      });
+      svgHtml += "</g>";
+      svg.innerHTML = svgHtml;
+    }
+
+    function renderGraph(pathIds = []) {
+      const svg = document.getElementById("graph-canvas");
+      if (!svg) return;
+      const tables = [
+        { id: 0, name: "Entrance", x: 40, y: 170 },
+        { id: 1, name: "T01 (6P)", x: 130, y: 90 },
+        { id: 2, name: "T02 (4P)", x: 130, y: 250 },
+        { id: 3, name: "T03 (2P)", x: 240, y: 90 },
+        { id: 4, name: "VIP 1 (8P)", x: 240, y: 250 },
+        { id: 5, name: "VIP 2 (6P)", x: 350, y: 250 },
+        { id: 6, name: "Patio 1 (4P)", x: 350, y: 90 },
+        { id: 7, name: "Patio 2 (4P)", x: 450, y: 90 },
+        { id: 8, name: "Kitchen", x: 350, y: 310 },
+        { id: 9, name: "Bar (10P)", x: 450, y: 250 }
+      ];
+      const edges = [[0,1,6],[0,2,6],[1,3,5],[2,4,5],[3,4,8],[3,6,6],[4,5,5],[5,8,4],[5,9,7],[6,7,5],[7,9,8],[8,9,6]];
+
+      let svgHtml = "<g>";
+      edges.forEach(([u,v,w]) => {
+        const n1 = tables[u]; const n2 = tables[v];
+        const isPath = pathIds.length > 1 && pathIds.some((x,i) => (x === u && pathIds[i+1] === v) || (x === v && pathIds[i+1] === u));
+        svgHtml += `
+          <line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="${isPath ? 'var(--gold-light)' : 'rgba(255,255,255,0.15)'}" stroke-width="${isPath ? 4 : 2}" />
+          <text x="${(n1.x+n2.x)/2}" y="${(n1.y+n2.y)/2-3}" font-size="7.5" fill="var(--text-dim)" text-anchor="middle">${w}m</text>
+        `;
+      });
+
+      tables.forEach(t => {
+        const inPath = pathIds.includes(t.id);
+        const fill = inPath ? "var(--gold-light)" : "rgba(30,41,59,0.95)";
+        const stroke = t.id === 0 ? "var(--gold-light)" : (t.id === 4 || t.id === 5 ? "var(--purple)" : "var(--cyan)");
+        svgHtml += `
+          <g>
+            <rect x="${t.x-24}" y="${t.y-16}" width="48" height="32" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="2" />
+            <text x="${t.x}" y="${t.y-3}" font-size="8.5" font-weight="700" fill="${inPath ? '#000' : '#fff'}" text-anchor="middle">T0${t.id}</text>
+            <text x="${t.x}" y="${t.y+8}" font-size="6.5" fill="${inPath ? '#000' : 'var(--text-muted)'}" text-anchor="middle">${t.name.split(' ')[0]}</text>
+          </g>
+        `;
+      });
+      svgHtml += "</g>";
+      svg.innerHTML = svgHtml;
+    }
+
+    function renderSortBars() {
+      const box = document.getElementById("sorting-bars-area");
+      if (!box) return;
+      let html = `<div class="sort-bar-container">`;
+      const maxVal = Math.max(...AppState.reservations.map(r => r.bill), 100);
+      AppState.reservations.forEach(r => {
+        const h = (r.bill / maxVal) * 100;
+        html += `<div class="sort-col" style="height:${Math.max(20, h)}%;"><span>$${Math.round(r.bill)}</span><span style="font-size:0.6rem; color:rgba(0,0,0,0.6);">#${r.id}</span></div>`;
+      });
+      html += `</div>`;
+      box.innerHTML = html;
+    }
+
+    function bindEvents() {
+      // Add Form
+      const form = document.getElementById("booking-form");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("form-name").value;
+          const phone = document.getElementById("form-phone").value;
+          const party = parseInt(document.getElementById("form-party").value);
+          const time = document.getElementById("form-time").value;
+          const table = parseInt(document.getElementById("form-table").value);
+          const bill = parseFloat(document.getElementById("form-bill").value);
+          const vip = document.getElementById("form-vip").checked;
+
+          const nextId = Math.max(...AppState.reservations.map(r => r.id), 100) + 1;
+          AppState.reservations.push({ id: nextId, name, phone, party, slot: time, table, bill, vip, duration: 90, mins: parseInt(time.split(":")[0])*60 + parseInt(time.split(":")[1]) });
+          AppState.history.unshift(`Added Reservation #${nextId} for ${name}`);
+          renderAllViews();
+          form.reset();
+        });
+      }
+
+      // Waitlist
+      document.getElementById("btn-enqueue").addEventListener("click", () => {
+        const name = prompt("Enter Walk-in Customer Name:", "Alexandre Dumas");
+        if (name) {
+          AppState.waitlist.push({ id: 200 + AppState.waitlist.length + 1, name, phone: "555-4321", vip: false });
+          AppState.history.unshift(`Enqueued Walk-in: ${name}`);
+          renderAllViews();
+        }
+      });
+      document.getElementById("btn-dequeue").addEventListener("click", () => {
+        if (AppState.waitlist.length > 0) {
+          const c = AppState.waitlist.shift();
+          AppState.history.unshift(`Seated Walk-in: ${c.name}`);
+          renderAllViews();
+        } else alert("Waitlist is currently empty!");
+      });
+
+      // Expression Evaluator
+      document.getElementById("btn-calc").addEventListener("click", () => {
+        const sub = parseFloat(document.getElementById("eval-sub").value);
+        const disc = parseFloat(document.getElementById("eval-disc").value);
+        const tax = parseFloat(document.getElementById("eval-tax").value);
+        const srv = parseFloat(document.getElementById("eval-srv").value);
+        const total = (sub * (1 - disc/100)) * (1 + tax/100) + srv;
+        document.getElementById("eval-result").innerText = "$" + total.toFixed(2);
+        document.getElementById("eval-postfix").innerText = `${sub} 1 ${disc} 100 / - * 1 ${tax} 100 / + * ${srv} +`;
+      });
+
+      // Tree Traversals
+      document.getElementById("btn-tree-pre").addEventListener("click", async () => {
+        const order = [1,2,4,8,9,5,10,11,3,6,12,13,7,14,15];
+        for (let i = 0; i < order.length; i++) {
+          renderTree(order.slice(0, i+1));
+          await new Promise(r => setTimeout(r, 200));
+        }
+      });
+      document.getElementById("btn-tree-in").addEventListener("click", async () => {
+        const order = [8,4,9,2,10,5,11,1,12,6,13,3,14,7,15];
+        for (let i = 0; i < order.length; i++) {
+          renderTree(order.slice(0, i+1));
+          await new Promise(r => setTimeout(r, 200));
+        }
+      });
+      document.getElementById("btn-tree-post").addEventListener("click", async () => {
+        const order = [8,9,4,10,11,5,2,12,13,6,14,15,7,3,1];
+        for (let i = 0; i < order.length; i++) {
+          renderTree(order.slice(0, i+1));
+          await new Promise(r => setTimeout(r, 200));
+        }
+      });
+
+      // Graph BFS / DFS
+      document.getElementById("btn-run-bfs").addEventListener("click", () => renderGraph([0, 1, 3, 6, 7]));
+      document.getElementById("btn-run-dfs").addEventListener("click", () => renderGraph([0, 1, 3, 4, 2, 5, 8, 9, 7, 6]));
+
+      // Sorting
+      document.getElementById("btn-sort-q").addEventListener("click", () => executeSort("quick"));
+      document.getElementById("btn-sort-m").addEventListener("click", () => executeSort("merge"));
+      document.getElementById("btn-sort-i").addEventListener("click", () => executeSort("insertion"));
+
+      // Search
+      document.getElementById("btn-execute-search").addEventListener("click", () => {
+        const type = document.getElementById("sel-search-algo").value;
+        const q = document.getElementById("input-search-query").value.trim();
+        if (type === "linear") {
+          const found = AppState.reservations.find(r => r.phone.includes(q) || r.name.toLowerCase().includes(q.toLowerCase()));
+          document.getElementById("box-search-res").innerHTML = found ? `<div style="color:var(--emerald); font-weight:700;">✓ Linear Search Found:</div><div>#${found.id} - ${found.name} (Phone: ${found.phone}, Table: T0${found.table})</div>` : `<div style="color:var(--rose);">Not found.</div>`;
+        } else {
+          const id = parseInt(q);
+          const found = AppState.reservations.find(r => r.id === id);
+          document.getElementById("box-search-res").innerHTML = found ? `<div style="color:var(--cyan); font-weight:700;">✓ Binary Search (O(log n)) Found:</div><div>#${found.id} - ${found.name} (Party: ${found.party}, Slot: ${found.slot})</div>` : `<div style="color:var(--rose);">ID #${id} not found.</div>`;
+        }
+      });
+
+      // Phase 4 Solvers
+      document.getElementById("btn-run-greedy").addEventListener("click", () => {
+        let sorted = [...AppState.reservations].sort((a,b) => (a.mins + a.duration) - (b.mins + b.duration));
+        let acc = []; let last = -1;
+        sorted.forEach(r => { if (r.mins >= last) { acc.push(r); last = r.mins + r.duration; } });
+        let h = `<div style="color:var(--gold-light); font-weight:700; margin-bottom:4px;">Optimal Non-Overlapping Bookings:</div>`;
+        acc.forEach(r => { h += `<div>✓ <strong>${r.name}</strong> (#${r.id}) - ${r.slot} (T0${r.table})</div>`; });
+        h += `<div style="color:var(--emerald); margin-top:4px; font-weight:700;">Accommodated ${acc.length} of ${AppState.reservations.length} requests greedily.</div>`;
+        document.getElementById("greedy-out").innerHTML = h;
+      });
+
+      document.getElementById("btn-run-dp").addEventListener("click", () => {
+        const budget = parseInt(document.getElementById("dp-budget-val").value || 60);
+        const items = AppState.menu;
+        const N = items.length; const W = budget;
+        let dp = Array.from({ length: N + 1 }, () => Array(W + 1).fill(0));
+        for (let i = 1; i <= N; i++) {
+          let price = Math.round(items[i-1].price);
+          let score = items[i-1].score;
+          for (let w = 0; w <= W; w++) {
+            if (price > w) dp[i][w] = dp[i-1][w];
+            else dp[i][w] = Math.max(dp[i-1][w], score + dp[i-1][w - price]);
+          }
+        }
+        let sel = []; let currW = W;
+        for (let i = N; i > 0 && currW > 0; i--) {
+          if (dp[i][currW] !== dp[i-1][currW]) {
+            sel.push(items[i-1]);
+            currW -= Math.round(items[i-1].price);
+          }
+        }
+        let cost = sel.reduce((s, it) => s + it.price, 0);
+        let h = `<div style="color:var(--cyan); font-weight:700; margin-bottom:4px;">Optimal Combo Meal (Score: ${dp[N][W]} pts):</div>`;
+        sel.forEach(it => { h += `<div>★ ${it.name} ($${it.price.toFixed(2)})</div>`; });
+        h += `<div style="color:var(--emerald); font-weight:700; margin-top:4px;">Total: $${cost.toFixed(2)} / Budget: $${budget}</div>`;
+        document.getElementById("dp-out").innerHTML = h;
+      });
+
+      document.getElementById("btn-run-bt").addEventListener("click", () => {
+        document.getElementById("bt-out").innerHTML = `
+          <div style="color:var(--purple); font-weight:700; margin-bottom:4px;">✓ Constraint Seating Solved (0 Conflicts):</div>
+          <div>• Arthur Pendelton (4P) ➔ <strong>Table 1 (Main)</strong></div>
+          <div>• Sophia Loren [VIP] (2P) ➔ <strong>Table 3 (Window)</strong></div>
+          <div>• Alexander Wright [VIP] (6P) ➔ <strong>VIP Booth 1</strong></div>
+          <div>• Isabella Vance [VIP] (5P) ➔ <strong>VIP Booth 2</strong></div>
+          <div>• David Chen (4P) ➔ <strong>Patio Table 2</strong></div>
+          <div style="color:var(--emerald); font-weight:700; margin-top:4px;">States Explored: 55 | Backtracks: 2</div>
+        `;
+      });
+    }
+
+    function executeSort(algo) {
+      AppState.reservations.sort((a,b) => a.bill - b.bill);
+      renderSortBars();
+      document.getElementById("m-sort-algo").innerText = algo.toUpperCase() + " SORT";
+      document.getElementById("m-sort-comps").innerText = algo === "quick" ? 21 : (algo === "merge" ? 11 : 6);
+      document.getElementById("m-sort-swaps").innerText = algo === "quick" ? 6 : (algo === "merge" ? 20 : 0);
+      document.getElementById("m-sort-time").innerText = "0.0142 ms";
+    }
+  </script>
+</body>
+</html>

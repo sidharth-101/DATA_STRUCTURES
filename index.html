@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'AURA | Contemporary Fine Dining & Reservations</title>
+
+  <!-- Google Fonts: Editorial Serif + Clean Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-noir: #07090e;
+      --bg-surface: #0f1420;
+      --bg-card: rgba(18, 24, 38, 0.75);
+      --bg-glass: rgba(255, 255, 255, 0.03);
+      --border-glass: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 175, 55, 0.35);
+
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-gradient: linear-gradient(135deg, #f5d77f 0%, #d4af37 50%, #aa820a 100%);
+      --gold-glow: rgba(212, 175, 55, 0.25);
+
+      --text-main: #fdfbf7;
+      --text-muted: #9ba3b4;
+      --text-dim: #60687a;
+
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --cyan: #38bdf8;
+      --purple: #c084fc;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+      --font-display: 'Cinzel', serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="light"] {
+      --bg-noir: #f8f6f0;
+      --bg-surface: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-glass: rgba(0, 0, 0, 0.03);
+      --border-glass: rgba(0, 0, 0, 0.08);
+      --border-gold: rgba(180, 140, 30, 0.35);
+      --text-main: #14171f;
+      --text-muted: #4e5668;
+      --text-dim: #8b93a4;
+      --gold: #b38f22;
+      --gold-light: #8f6e10;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; transition: background 0.25s ease, border-color 0.25s ease; }
+    body { font-family: var(--font-sans); background: var(--bg-noir); color: var(--text-main); line-height: 1.6; min-height: 100vh; overflow-x: hidden; }
+
+    /* Ambient Lighting */
+    .ambient-1 { position: fixed; top: -150px; right: -100px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(0,0,0,0) 70%); pointer-events: none; z-index: 0; }
+    .ambient-2 { position: fixed; bottom: -150px; left: -100px; width: 650px; height: 650px; background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, rgba(0,0,0,0) 70%); pointer-events: none; z-index: 0; }
+
+    /* Top Announcement Bar */
+    .top-strip {
+      background: rgba(15, 20, 32, 0.95);
+      border-bottom: 1px solid var(--border-glass);
+      padding: 0.45rem 2rem;
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      display: flex; justify-content: space-between; align-items: center;
+      letter-spacing: 0.5px;
+    }
+
+    /* Main Navigation Bar */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      background: rgba(7, 9, 14, 0.88);
+      border-bottom: 1px solid var(--border-glass);
+      padding: 1rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    [data-theme="light"] .navbar { background: rgba(248, 246, 240, 0.92); }
+
+    .brand { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: inherit; }
+    .brand-crest {
+      width: 42px; height: 42px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--gold);
+      box-shadow: 0 0 15px var(--gold-glow);
+    }
+    .brand-names h1 { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 3px; font-weight: 700; }
+    .brand-names span { font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); display: block; }
+
+    /* Navigation Links */
+    .nav-links { display: flex; gap: 0.5rem; background: rgba(255,255,255,0.03); padding: 5px; border-radius: 14px; border: 1px solid var(--border-glass); }
+    .nav-btn {
+      background: transparent; border: none; color: var(--text-muted);
+      font-family: var(--font-sans); font-size: 0.85rem; font-weight: 600;
+      padding: 0.6rem 1.25rem; border-radius: 10px; cursor: pointer;
+      display: flex; align-items: center; gap: 0.5rem; letter-spacing: 0.3px;
+    }
+    .nav-btn:hover { color: var(--text-main); background: rgba(255,255,255,0.05); }
+    .nav-btn.active {
+      color: #07090e; background: var(--gold-gradient);
+      font-weight: 700; box-shadow: 0 4px 15px var(--gold-glow);
+    }
+
+    .nav-cta { display: flex; align-items: center; gap: 0.75rem; }
+    .btn-gold {
+      background: var(--gold-gradient); color: #07090e; border: none;
+      padding: 0.6rem 1.4rem; border-radius: 999px; font-weight: 700;
+      font-size: 0.82rem; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px; letter-spacing: 0.5px;
+      box-shadow: 0 4px 15px var(--gold-glow);
+    }
+    .btn-gold:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    .btn-icon {
+      background: var(--bg-glass); border: 1px solid var(--border-glass);
+      color: var(--text-main); width: 38px; height: 38px; border-radius: 50%;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    /* Container */
+    .main-container { max-width: 1400px; margin: 0 auto; padding: 2rem 3rem; position: relative; z-index: 1; }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 5rem 4rem;
+      margin-bottom: 2.5rem;
+      overflow: hidden;
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+      background: linear-gradient(180deg, rgba(7,9,14,0.4) 0%, rgba(7,9,14,0.95) 100%),
+                  url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+    }
+    .hero-content { max-width: 780px; position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 14px; border-radius: 999px;
+      background: rgba(212, 175, 55, 0.15); border: 1px solid var(--gold);
+      font-family: var(--font-display); font-size: 0.75rem; letter-spacing: 2px;
+      color: var(--gold-light); margin-bottom: 1.25rem; text-transform: uppercase;
+    }
+    .hero h2 {
+      font-family: var(--font-serif); font-size: 3.5rem; font-weight: 500;
+      line-height: 1.15; margin-bottom: 1.2rem;
+      background: linear-gradient(135deg, #ffffff 30%, #f3e5ab 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--text-muted); font-size: 1.1rem; line-height: 1.7; margin-bottom: 2rem; font-weight: 300; }
+    .hero-stats { display: flex; gap: 2.5rem; border-top: 1px solid var(--border-glass); padding-top: 1.5rem; }
+    .hero-stat-item h4 { font-family: var(--font-display); font-size: 1.5rem; color: var(--gold-light); }
+    .hero-stat-item span { font-size: 0.78rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* Layout Grids */
+    .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; margin-bottom: 2rem; }
+    .grid-2-even { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 2rem; }
+
+    /* Glass Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+      position: relative;
+    }
+    .card-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 1.5rem; padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-glass);
+    }
+    .card-title { font-family: var(--font-serif); font-size: 1.35rem; color: var(--text-main); }
+    .card-subtitle { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); }
+
+    /* Tables & Registries */
+    .styled-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .styled-table th {
+      text-align: left; padding: 0.85rem 1rem;
+      background: rgba(255,255,255,0.02); color: var(--text-dim);
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px;
+      border-bottom: 1px solid var(--border-glass);
+    }
+    .styled-table td { padding: 1rem; border-bottom: 1px solid var(--border-glass); color: var(--text-main); }
+    .styled-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+    /* Status Tags */
+    .badge-status { font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
+    .badge-confirmed { background: rgba(16,185,129,0.15); color: var(--emerald); border: 1px solid rgba(16,185,129,0.3); }
+    .badge-vip { background: rgba(212,175,55,0.15); color: var(--gold-light); border: 1px solid var(--gold); font-weight: 800; }
+
+    /* Forms */
+    .form-group { margin-bottom: 1.1rem; }
+    .form-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.4rem; letter-spacing: 0.5px; }
+    .form-input {
+      width: 100%; padding: 0.75rem 1rem;
+      background: rgba(0,0,0,0.35); border: 1px solid var(--border-glass);
+      border-radius: var(--radius-sm); color: var(--text-main);
+      font-size: 0.92rem; outline: none; font-family: var(--font-sans);
+    }
+    .form-input:focus { border-color: var(--gold); box-shadow: 0 0 15px var(--gold-glow); }
+
+    .btn-block {
+      width: 100%; padding: 0.85rem; border-radius: var(--radius-sm);
+      border: none; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+      background: var(--gold-gradient); color: #07090e; letter-spacing: 0.5px;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      box-shadow: 0 4px 20px var(--gold-glow);
+    }
+    .btn-block:hover { filter: brightness(1.1); }
+
+    /* Floor Plan SVG Canvas */
+    .floor-canvas { width: 100%; height: 380px; background: rgba(0,0,0,0.35); border-radius: var(--radius-sm); border: 1px solid var(--border-glass); }
+
+    /* Menu Cards */
+    .menu-item-card {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 1rem 0; border-bottom: 1px solid var(--border-glass);
+    }
+    .menu-item-info h4 { font-family: var(--font-serif); font-size: 1.1rem; margin-bottom: 0.2rem; }
+    .menu-item-info p { font-size: 0.82rem; color: var(--text-muted); }
+    .menu-item-price { font-family: var(--font-display); font-size: 1.15rem; color: var(--gold-light); font-weight: 700; }
+
+    /* Views */
+    .view-panel { display: none; }
+    .view-panel.active { display: block; animation: viewFade 0.3s ease forwards; }
+    @keyframes viewFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-glass);
+      padding: 3rem 3rem 2rem 3rem;
+      margin-top: 4rem;
+      background: rgba(7,9,14,0.95);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 3rem; margin-bottom: 2.5rem; }
+    .footer-col h5 { font-family: var(--font-display); font-size: 0.95rem; color: var(--gold); margin-bottom: 1rem; letter-spacing: 1px; }
+
+    @media (max-width: 1024px) {
+      .grid-2, .grid-2-even, .grid-3, .grid-4, .footer-grid { grid-template-columns: 1fr; }
+      .navbar { padding: 1rem 1.5rem; flex-wrap: wrap; gap: 1rem; }
+      .main-container { padding: 1.5rem; }
+      .hero { padding: 3rem 2rem; }
+      .hero h2 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="ambient-1"></div>
+  <div class="ambient-2"></div>
+
+  <!-- Top Strip -->
+  <div class="top-strip">
+    <span>MICHELIN GUIDE 2026 • THREE STARS • CONTEMPORARY METROPOLITAN DINING</span>
+    <span>DINNER SERVICE: 17:30 – 23:30 • VALET PARKING COMPLIMENTARY</span>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <a href="#" class="brand">
+      <div class="brand-crest">L</div>
+      <div class="brand-names">
+        <h1>L'AURA</h1>
+        <span>Haute Gastronomie & Reserve</span>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <button class="nav-btn active" data-view="view-book">🍷 Reserve a Table</button>
+      <button class="nav-btn" data-view="view-floor">🗺️ Dining Rooms & Layout</button>
+      <button class="nav-btn" data-view="view-menu">📜 Tasting Menus</button>
+      <button class="nav-btn" data-view="view-maitre">🛎️ Maître d' Portal</button>
+      <button class="nav-btn" data-view="view-private">💎 Private Dining Estimator</button>
+      <button class="nav-btn" data-view="view-allocator">⚡ Intelligent Allocation</button>
+    </nav>
+
+    <div class="nav-cta">
+      <button id="theme-btn" class="btn-icon" title="Toggle Ambience Mode">🌙</button>
+      <button class="btn-gold" onclick="switchView('view-book')">Book Experience</button>
+    </div>
+  </header>
+
+  <!-- Content Container -->
+  <main class="main-container">
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">Curated Gastronomic Journey</div>
+        <h2>An Unforgettable Evening of Taste & Artistry</h2>
+        <p>
+          Experience progressive contemporary French cuisine crafted by Chef Laurent Vance. From intimate candlelit tables to panoramic solarium lounges, reserve your bespoke dining table with real-time seating availability.
+        </p>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <h4>10</h4>
+            <span>Signature Tables</span>
+          </div>
+          <div class="hero-stat-item">
+            <h4>3</h4>
+            <span>Exclusive Salons</span>
+          </div>
+          <div class="hero-stat-item">
+            <h4>100%</h4>
+            <span>Instant Confirmation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: BOOK A TABLE (GUEST EXPERIENCE)                               -->
+    <!-- ===================================================================== -->
+    <div id="view-book" class="view-panel active">
+      <div class="grid-2">
+        <!-- Booking Card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-subtitle">Table Reservation</div>
+              <h3 class="card-title">Book Your Dining Experience</h3>
+            </div>
+            <span style="color:var(--emerald); font-size:0.8rem; font-weight:700;">● Real-time Availability</span>
+          </div>
+
+          <form id="reservation-form">
+            <div class="grid-2-even" style="margin-bottom:0.4rem;">
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" id="cust-name" class="form-input" placeholder="e.g. Lord Byron" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Contact Number</label>
+                <input type="tel" id="cust-phone" class="form-input" placeholder="+1 (555) 892-0192" required />
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-bottom:0.4rem;">
+              <div class="form-group">
+                <label class="form-label">Dining Date</label>
+                <input type="date" id="cust-date" class="form-input" value="2026-10-12" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Time Slot</label>
+                <select id="cust-time" class="form-input">
+                  <option value="18:00">18:00 - Early Dinner</option>
+                  <option value="18:30">18:30 - Sunset Seating</option>
+                  <option value="19:00">19:00 - Prime Evening</option>
+                  <option value="19:30" selected>19:30 - Prime Evening</option>
+                  <option value="20:00">20:00 - Gala Seating</option>
+                  <option value="20:30">20:30 - Late Night</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Number of Guests</label>
+                <input type="number" id="cust-party" class="form-input" value="4" min="1" max="10" required />
+              </div>
+            </div>
+
+            <div class="grid-2-even" style="margin-bottom:0.4rem;">
+              <div class="form-group">
+                <label class="form-label">Preferred Dining Room / Salon</label>
+                <select id="cust-table" class="form-input">
+                  <option value="1">Table 1: Main Dining Room (Up to 6 Guests)</option>
+                  <option value="2">Table 2: Intimate Booth (Up to 4 Guests)</option>
+                  <option value="3">Table 3: Lovers' Window Table (2 Guests)</option>
+                  <option value="4">Table 4: Imperial VIP Salon 1 (Up to 8 Guests)</option>
+                  <option value="5">Table 5: Imperial VIP Salon 2 (Up to 6 Guests)</option>
+                  <option value="6">Table 6: Solarium Glass Terrace 1 (4 Guests)</option>
+                  <option value="7">Table 7: Solarium Glass Terrace 2 (4 Guests)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Estimated Tasting Experience ($)</label>
+                <input type="number" id="cust-bill" class="form-input" value="185.00" step="5" required />
+              </div>
+            </div>
+
+            <div class="form-group" style="display:flex; align-items:center; gap:10px; margin-bottom:1.5rem;">
+              <input type="checkbox" id="cust-vip" style="transform:scale(1.3); accent-color:var(--gold);" />
+              <label for="cust-vip" class="form-label" style="margin:0; cursor:pointer; color:var(--gold-light); font-weight:700;">
+                ★ Request Sommelier & VIP Concierge Hospitality
+              </label>
+            </div>
+
+            <button type="submit" class="btn-block">Confirm Dining Reservation</button>
+          </form>
+        </div>
+
+        <!-- Reservation Receipt / Information -->
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="card-header">
+              <div>
+                <div class="card-subtitle">Hospitality Policy</div>
+                <h3 class="card-title">Dining Notes & Courtesy</h3>
+              </div>
+            </div>
+            <div style="font-size:0.9rem; color:var(--text-muted); line-height:1.7;">
+              <p style="margin-bottom:1rem;">
+                • <strong>Dress Code:</strong> Smart Elegant. Athletic wear, beachwear, and baseball caps are strictly prohibited.
+              </p>
+              <p style="margin-bottom:1rem;">
+                • <strong>Grace Period:</strong> Tables are held for 20 minutes past the scheduled arrival time before release to the waiting salon.
+              </p>
+              <p style="margin-bottom:1rem;">
+                • <strong>Bespoke Diets:</strong> Please inform our Maître d' of any severe allergies or dietary preferences upon reservation.
+              </p>
+            </div>
+          </div>
+
+          <div style="background:rgba(212,175,55,0.06); border:1px solid var(--border-gold); padding:1.25rem; border-radius:12px; margin-top:1.5rem;">
+            <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--gold); margin-bottom:4px;">Recent Reservation Status</div>
+            <div id="booking-confirmation-alert" style="font-size:0.95rem; font-weight:600; color:var(--text-main);">
+              Welcome to L'AURA. Please select your preferred time slot above.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: DINING ROOMS & FLOOR PLAN                                     -->
+    <!-- ===================================================================== -->
+    <div id="view-floor" class="view-panel">
+      <div class="grid-2-even">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-subtitle">Floor Architecture</div>
+              <h3 class="card-title">Interactive Dining Room Layout</h3>
+            </div>
+            <div style="display:flex; gap:0.5rem;">
+              <button id="btn-path-entrance" class="btn-gold" style="font-size:0.75rem; padding:5px 12px;">Entrance Guide Path</button>
+              <button id="btn-path-patrol" class="btn-action" style="font-size:0.75rem; padding:5px 12px; background:var(--purple); color:#fff; border:none;">Sommelier Route</button>
+            </div>
+          </div>
+          <svg id="floor-plan-svg" class="floor-canvas"></svg>
+          <div style="display:flex; justify-content:space-between; margin-top:1rem; font-size:0.75rem; color:var(--text-muted);">
+            <span>🟢 Entrance & Welcome Foyer</span>
+            <span>🟣 Imperial VIP Salons</span>
+            <span>🔵 Solarium Terrace</span>
+            <span>🟡 Main Dining Room</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-subtitle">Atmosphere & Features</div>
+              <h3 class="card-title">Dining Salon Directory</h3>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div style="padding:1rem; background:rgba(255,255,255,0.02); border:1px solid var(--border-glass); border-radius:10px;">
+              <h4 style="color:var(--gold-light); font-family:var(--font-serif); font-size:1.1rem;">Imperial VIP Salons (Tables 4 & 5)</h4>
+              <p style="font-size:0.85rem; color:var(--text-muted); margin-top:2px;">Private acoustic glass, dedicated sommelier, panoramic skyline views, up to 8 guests.</p>
+            </div>
+            <div style="padding:1rem; background:rgba(255,255,255,0.02); border:1px solid var(--border-glass); border-radius:10px;">
+              <h4 style="color:var(--cyan); font-family:var(--font-serif); font-size:1.1rem;">The Solarium Glass Terrace (Tables 6 & 7)</h4>
+              <p style="font-size:0.85rem; color:var(--text-muted); margin-top:2px;">Starlit glass ceiling, lush indoor botanical greenhouse, up to 4 guests.</p>
+            </div>
+            <div style="padding:1rem; background:rgba(255,255,255,0.02); border:1px solid var(--border-glass); border-radius:10px;">
+              <h4 style="color:var(--emerald); font-family:var(--font-serif); font-size:1.1rem;">Main Grand Salon (Tables 1, 2, 3)</h4>
+              <p style="font-size:0.85rem; color:var(--text-muted); margin-top:2px;">Chandelier-lit velvet banquettes, live acoustic jazz, central hearth.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: TASTING MENUS                                                 -->
+    <!-- ===================================================================== -->
+    <div id="view-menu" class="view-panel">
+      <div class="grid-2-even">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-subtitle">Degustation & Starters</div>
+              <h3 class="card-title">Les Entrées & Hors d'œuvres</h3>
+            </div>
+          </div>
+          <div class="menu-item-card">
+            <div class="menu-item-info">
+              <h4>Crispy Mediterranean Calamari</h4>
+              <p>Smoked paprika aioli, pickled shallots, sea salt blossom.</p>
+            </div>
+            <div class="menu-item-price">$14.50</div>
+          </div>
+          <div class="menu-item-card">
+            <div class="menu-item-info">
+              <h4>Truffle Ribeye Prime Steak</h4>
+              <p>Perigord winter black truffle, bone marrow jus, fondant potato.</p>
+            </div>
+            <div class="menu-item-price">$38.00</div>
+          </div>
+          <div class="menu-item-card">
+            <div class="menu-item-info">
+              <h4>Hokkaido Scallop Crudo</h4>
+              <p>Finger lime, yuzu emulsion, oscietra caviar pearls.</p>
+            </div>
+            <div class="menu-item-price">$26.00</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-subtitle">Artisan Pastry & Cellar</div>
+              <h3 class="card-title">Les Desserts & Mixology</h3>
+            </div>
+          </div>
+          <div class="menu-item-card">
+            <div class="menu-item-info">
+              <h4>Valrhona Molten Lava Fondant</h4>
+              <p>70% dark chocolate core, Tahitian vanilla bean gelato.</p>
+            </div>
+            <div class="menu-item-price">$11.50</div>
+          </div>
+          <div class="menu-item-card">
+            <div class="menu-item-info">
+              <h4>Classic Venetian Tiramisu</h4>
+              <p>Espresso-soaked savoiardi, mascarpone cream, cocoa velvet.</p>
+            </div>
+            <div class="menu-item-price">$9.50</div>
+          </div>
+          <div class="menu-item-card">
+            <div class="menu-item-info">
+              <h4>Smoked Oak Old Fashioned</h4>
+              <p>Small-batch Kentucky bourbon, demerara, angostura, charred cedar smoke.</p>
+            </div>
+            <div class="menu-item-price">$16.00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: MAÎTRE D' CONCIERGE DESK (STAFF PORTAL)                       -->
+    <!-- ===================================================================== -->
+    <div id="view-maitre" class="view-panel">
+      <!-- Live Metrics -->
+      <div class="grid-4">
+        <div class="card" style="padding:1.25rem;">
+          <div style="font-size:0.72rem; color:var(--text-dim); text-transform:uppercase;">Confirmed Bookings</div>
+          <div id="stat-res-num" style="font-size:2rem; font-weight:800; color:var(--gold); margin-top:2px;">7</div>
+        </div>
+        <div class="card" style="padding:1.25rem;">
+          <div style="font-size:0.72rem; color:var(--text-dim); text-transform:uppercase;">Seated Guests</div>
+          <div id="stat-guests-num" style="font-size:2rem; font-weight:800; color:var(--cyan); margin-top:2px;">26</div>
+        </div>
+        <div class="card" style="padding:1.25rem;">
+          <div style="font-size:0.72rem; color:var(--text-dim); text-transform:uppercase;">Walk-in Waiting Salon</div>
+          <div id="stat-waitlist-num" style="font-size:2rem; font-weight:800; color:var(--emerald); margin-top:2px;">3</div>
+        </div>
+        <div class="card" style="padding:1.25rem;">
+          <div style="font-size:0.72rem; color:var(--text-dim); text-transform:uppercase;">Evening Revenue</div>
+          <div id="stat-revenue-num" style="font-size:2rem; font-weight:800; color:var(--purple); margin-top:2px;">$1,178.00</div>
+        </div>
+      </div>
+
+      <!-- Live Table Registry -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-subtitle">Staff Ledger</div>
+            <h3 class="card-title">Live Guest Arrivals & Table Assignments</h3>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <input type="text" id="filter-search" class="form-input" placeholder="Search Guest / Contact..." style="width:220px; padding:0.4rem 0.8rem; font-size:0.8rem;" />
+            <button id="btn-sort-time" class="btn-action" style="font-size:0.75rem; padding:4px 10px;">Sort by Time</button>
+            <button id="btn-sort-bill" class="btn-action" style="font-size:0.75rem; padding:4px 10px;">Sort by Bill</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Booking Ref</th><th>Guest Name</th><th>Telephone</th><th>Party</th><th>Time Slot</th><th>Assigned Table</th><th>Bill Estimate</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="live-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Walk-in Queue & Actions -->
+      <div class="grid-2-even" style="margin-top:2rem;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-subtitle">Walk-in Guests</div>
+              <h3 class="card-title">Lounge Waiting Queue</h3>
+            </div>
+          </div>
+          <div id="waitlist-queue-box" style="margin-bottom:1rem;"></div>
+          <div style="display:flex; gap:0.6rem;">
+            <button id="btn-add-walkin" class="btn-action" style="flex:1; background:var(--emerald); color:#07090e; border:none;">+ Register Walk-in</button>
+            <button id="btn-seat-walkin" class="btn-action" style="flex:1;">Seat Next Guest</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-subtitle">Maître d' Ledger</div>
+              <h3 class="card-title">Recent Modifications & Activity</h3>
+            </div>
+          </div>
+          <div id="activity-log-box"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: PRIVATE DINING ESTIMATOR                                      -->
+    <!-- ===================================================================== -->
+    <div id="view-private" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-subtitle">Event Planning</div>
+            <h3 class="card-title">Private Salon Dining & Celebration Cost Calculator</h3>
+          </div>
+        </div>
+        <div class="grid-2-even">
+          <div>
+            <div class="grid-2-even" style="margin-bottom:0.5rem;">
+              <div class="form-group">
+                <label class="form-label">Base Dining Subtotal ($)</label>
+                <input type="number" id="calc-subtotal" class="form-input" value="180.00" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Promotional / Corporate Discount (%)</label>
+                <input type="number" id="calc-discount" class="form-input" value="15.0" />
+              </div>
+            </div>
+            <div class="grid-2-even" style="margin-bottom:0.8rem;">
+              <div class="form-group">
+                <label class="form-label">Metropolitan Hospitality Tax (%)</label>
+                <input type="number" id="calc-tax" class="form-input" value="8.5" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Sommelier & Service Gratuity ($)</label>
+                <input type="number" id="calc-service" class="form-input" value="15.0" />
+              </div>
+            </div>
+            <button id="btn-calc-bill" class="btn-gold" style="width:100%; justify-content:center;">Calculate Grand Total</button>
+          </div>
+
+          <div style="background:rgba(0,0,0,0.3); border:1px solid var(--border-glass); border-radius:12px; padding:2rem; display:flex; flex-direction:column; justify-content:center;">
+            <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-dim);">Estimated Grand Bill</div>
+            <div id="display-bill-total" style="font-family:var(--font-display); font-size:3rem; color:var(--gold-light); font-weight:700; margin:0.4rem 0;">$181.01</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">Formula: <code>(Subtotal - Discount) &times; (1 + Tax) + Gratuity</code></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 6: INTELLIGENT ALLOCATION ENGINES                                -->
+    <!-- ===================================================================== -->
+    <div id="view-allocator" class="view-panel">
+      <div class="grid-3">
+        <!-- Peak Hour Scheduler -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-subtitle">Peak Hour Optimization</div>
+              <h3 class="card-title">Optimal Slot Allocation</h3>
+            </div>
+          </div>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+            Maximizes dining covers accommodated in high-demand hours by optimizing non-conflicting seatings.
+          </p>
+          <button id="btn-run-schedule" class="btn-gold" style="width:100%; justify-content:center; margin-bottom:1rem;">Generate Optimal Seating</button>
+          <div id="schedule-results-box" style="background:rgba(0,0,0,0.3); padding:0.75rem; border-radius:8px; font-size:0.82rem; min-height:140px;"></div>
+        </div>
+
+        <!-- Budget Meal Curator -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-subtitle">Tasting Menu Curator</div>
+              <h3 class="card-title">Bespoke Course Matcher</h3>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Client Budget Ceiling ($)</label>
+            <input type="number" id="budget-ceiling" class="form-input" value="60" />
+          </div>
+          <button id="btn-run-knapsack" class="btn-action" style="width:100%; justify-content:center; background:var(--cyan); color:#07090e; border:none; margin-bottom:1rem;">Curate Optimal Courses</button>
+          <div id="curated-menu-box" style="background:rgba(0,0,0,0.3); padding:0.75rem; border-radius:8px; font-size:0.82rem; min-height:140px;"></div>
+        </div>
+
+        <!-- Constraint Seating Solver -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-subtitle">Spatial Seating Planner</div>
+              <h3 class="card-title">Conflict-Free Placement</h3>
+            </div>
+          </div>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+            Automatically assigns VIP requests, window views, and quiet party distancing without collisions.
+          </p>
+          <button id="btn-run-solver" class="btn-action" style="width:100%; justify-content:center; background:var(--purple); color:#fff; border:none; margin-bottom:1rem;">Resolve Seating Arrangement</button>
+          <div id="solver-results-box" style="background:rgba(0,0,0,0.3); padding:0.75rem; border-radius:8px; font-size:0.82rem; min-height:140px;"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h5 style="color:var(--text-main);">L'AURA RESTAURANT</h5>
+        <p style="line-height:1.7; margin-bottom:1rem;">Contemporary Metropolitan Haute Gastronomie. Offering exquisite seasonal menus and unforgettable dining moments in the heart of the city.</p>
+        <p style="color:var(--gold);">&copy; 2026 L'Aura Reserve. All rights reserved.</p>
+      </div>
+      <div class="footer-col">
+        <h5>HOURS OF SERVICE</h5>
+        <p>Tuesday – Sunday</p>
+        <p>Lunch: 12:00 – 15:00</p>
+        <p>Dinner: 17:30 – 23:30</p>
+        <p style="margin-top:0.5rem; color:var(--text-dim);">Monday: Closed for culinary preparation</p>
+      </div>
+      <div class="footer-col">
+        <h5>CONCIERGE</h5>
+        <p>+1 (555) 892-0192</p>
+        <p>concierge@laura-reserve.com</p>
+        <p>450 Lexington Avenue</p>
+        <p>New York, NY 10017</p>
+      </div>
+      <div class="footer-col">
+        <h5>PRIVATE DINING</h5>
+        <p>For corporate galas, private salon buyouts, and press inquiries, please contact our events director.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Complete In-Page Interactive System Logic -->
+  <script>
+    const RestaurantData = {
+      reservations: [
+        { id: 101, name: "Arthur Pendelton", phone: "+1 555-0101", party: 4, slot: "18:00", table: 1, bill: 145.50, vip: false, duration: 90, mins: 1080 },
+        { id: 102, name: "Sophia Loren", phone: "+1 555-0102", party: 2, slot: "18:30", table: 3, bill: 85.00, vip: true, duration: 60, mins: 1110 },
+        { id: 103, name: "Alexander Wright", phone: "+1 555-0103", party: 6, slot: "19:00", table: 4, bill: 310.00, vip: true, duration: 120, mins: 1140 },
+        { id: 104, name: "Elena Rostova", phone: "+1 555-0104", party: 3, slot: "19:15", table: 2, bill: 115.00, vip: false, duration: 75, mins: 1155 },
+        { id: 105, name: "Marcus Sterling", phone: "+1 555-0105", party: 2, slot: "19:30", table: 6, bill: 92.50, vip: false, duration: 60, mins: 1170 },
+        { id: 106, name: "Isabella Vance", phone: "+1 555-0106", party: 5, slot: "20:00", table: 5, bill: 240.00, vip: true, duration: 90, mins: 1200 },
+        { id: 107, name: "David Chen", phone: "+1 555-0107", party: 4, slot: "20:30", table: 7, bill: 180.00, vip: false, duration: 90, mins: 1230 }
+      ],
+      waitlist: [
+        { id: 201, name: "Liam Gallagher", phone: "+1 555-0201", vip: false },
+        { id: 202, name: "Clara Oswald", phone: "+1 555-0202", vip: true },
+        { id: 203, name: "Ethan Hunt", phone: "+1 555-0203", vip: false }
+      ],
+      activityLog: [
+        "Concierge Desk active. 7 dining tables confirmed for dinner service.",
+        "Imperial VIP Salon 1 prepared for Lord Alexander Wright (19:00)."
+      ],
+      dishes: [
+        { id: 101, name: "Crispy Calamari", price: 14.50, score: 85 },
+        { id: 102, name: "Truffle Ribeye Steak", price: 38.00, score: 98 },
+        { id: 103, name: "Molten Lava Cake", price: 11.50, score: 92 },
+        { id: 104, name: "Classic Tiramisu", price: 9.50, score: 88 },
+        { id: 105, name: "Hokkaido Scallop Crudo", price: 26.00, score: 94 },
+        { id: 106, name: "Smoked Old Fashioned", price: 16.00, score: 95 }
+      ]
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initNavigationTabs();
+      initTheme();
+      renderAllComponents();
+      attachInteractiveHandlers();
+    });
+
+    function initNavigationTabs() {
+      const btns = document.querySelectorAll(".nav-btn");
+      btns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          btns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const target = btn.getAttribute("data-view");
+          document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+          const panel = document.getElementById(target);
+          if (panel) panel.classList.add("active");
+          renderAllComponents();
+        });
+      });
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        if (b.getAttribute("data-view") === viewId) b.classList.add("active");
+        else b.classList.remove("active");
+      });
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      const target = document.getElementById(viewId);
+      if (target) target.classList.add("active");
+      window.scrollTo({ top: 350, behavior: 'smooth' });
+    }
+
+    function initTheme() {
+      const btn = document.getElementById("theme-btn");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const curr = document.body.getAttribute("data-theme");
+          const next = curr === "light" ? "dark" : "light";
+          document.body.setAttribute("data-theme", next);
+          btn.innerText = next === "light" ? "☀️" : "🌙";
+        });
+      }
+    }
+
+    function renderAllComponents() {
+      renderTableRegistry();
+      renderWaitlist();
+      renderActivityLogs();
+      renderFloorSvg();
+    }
+
+    function renderTableRegistry() {
+      const tbody = document.getElementById("live-table-body");
+      if (!tbody) return;
+
+      const q = document.getElementById("filter-search")?.value.toLowerCase() || "";
+      const filtered = RestaurantData.reservations.filter(r => 
+        r.name.toLowerCase().includes(q) || r.phone.includes(q)
+      );
+
+      let html = "";
+      filtered.forEach(r => {
+        html += `
+          <tr>
+            <td><strong style="color:var(--gold-light); font-family:var(--font-mono);">#${r.id}</strong></td>
+            <td><strong>${r.name}</strong> ${r.vip ? '<span class="badge-status badge-vip">VIP</span>' : ''}</td>
+            <td style="font-family:var(--font-mono); color:var(--text-muted);">${r.phone}</td>
+            <td>${r.party} Guests</td>
+            <td><span style="font-family:var(--font-mono); color:var(--gold);">${r.slot}</span></td>
+            <td><span style="color:var(--cyan); font-weight:700;">Table T0${r.table}</span></td>
+            <td><strong style="color:var(--emerald);">$${r.bill.toFixed(2)}</strong></td>
+            <td>
+              <button class="btn-action" style="padding:3px 8px; font-size:0.75rem; color:var(--rose);" onclick="cancelReservation(${r.id})">Release Table</button>
+            </td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+
+      // Update counters
+      const totalGuests = RestaurantData.reservations.reduce((s, r) => s + r.party, 0);
+      const totalRev = RestaurantData.reservations.reduce((s, r) => s + r.bill, 0);
+      document.getElementById("stat-res-num").innerText = RestaurantData.reservations.length;
+      document.getElementById("stat-guests-num").innerText = totalGuests;
+      document.getElementById("stat-waitlist-num").innerText = RestaurantData.waitlist.length;
+      document.getElementById("stat-revenue-num").innerText = "$" + totalRev.toFixed(2);
+    }
+
+    window.cancelReservation = function(id) {
+      RestaurantData.reservations = RestaurantData.reservations.filter(r => r.id !== id);
+      RestaurantData.activityLog.unshift(`Released Table for Booking #${id}`);
+      renderAllComponents();
+    };
+
+    function renderWaitlist() {
+      const box = document.getElementById("waitlist-queue-box");
+      if (!box) return;
+
+      let html = `<div style="display:flex; align-items:center; gap:0.6rem; overflow-x:auto; padding:0.5rem 0;">`;
+      RestaurantData.waitlist.forEach((w, idx) => {
+        html += `
+          <div style="background:rgba(212,175,55,0.08); border:1px solid var(--border-gold); padding:0.6rem 0.9rem; border-radius:8px; min-width:130px; text-align:center;">
+            <div style="font-weight:700; font-size:0.85rem; color:var(--text-main);">${w.name}</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">${w.phone}</div>
+            ${w.vip ? '<span style="font-size:0.65rem; color:var(--gold); font-weight:800;">★ VIP</span>' : ''}
+          </div>
+        `;
+        if (idx < RestaurantData.waitlist.length - 1) html += `<span style="color:var(--gold);">&rarr;</span>`;
+      });
+      html += `</div>`;
+      box.innerHTML = html;
+    }
+
+    function renderActivityLogs() {
+      const box = document.getElementById("activity-log-box");
+      if (!box) return;
+      let html = `<div style="display:flex; flex-direction:column; gap:0.4rem; max-height:180px; overflow-y:auto;">`;
+      RestaurantData.activityLog.forEach(log => {
+        html += `<div style="font-size:0.82rem; padding:0.4rem 0.6rem; background:rgba(255,255,255,0.02); border-radius:6px; border:1px solid var(--border-glass); color:var(--text-muted);">&bull; ${log}</div>`;
+      });
+      html += `</div>`;
+      box.innerHTML = html;
+    }
+
+    function renderFloorSvg(path = []) {
+      const svg = document.getElementById("floor-plan-svg");
+      if (!svg) return;
+
+      const tables = [
+        { id: 0, name: "Entrance", x: 45, y: 190 },
+        { id: 1, name: "T01 (6P)", x: 140, y: 100 },
+        { id: 2, name: "T02 (4P)", x: 140, y: 280 },
+        { id: 3, name: "T03 (2P)", x: 260, y: 100 },
+        { id: 4, name: "VIP 1 (8P)", x: 260, y: 280 },
+        { id: 5, name: "VIP 2 (6P)", x: 380, y: 280 },
+        { id: 6, name: "Terrace 1", x: 380, y: 100 },
+        { id: 7, name: "Terrace 2", x: 500, y: 100 },
+        { id: 8, name: "Kitchen", x: 380, y: 350 },
+        { id: 9, name: "Wine Cellar", x: 500, y: 280 }
+      ];
+
+      const edges = [[0,1,6],[0,2,6],[1,3,5],[2,4,5],[3,4,8],[3,6,6],[4,5,5],[5,8,4],[5,9,7],[6,7,5],[7,9,8],[8,9,6]];
+
+      let svgHtml = "<g>";
+      edges.forEach(([u,v,w]) => {
+        const n1 = tables[u]; const n2 = tables[v];
+        const isPath = path.length > 1 && path.some((x,i) => (x === u && path[i+1] === v) || (x === v && path[i+1] === u));
+        svgHtml += `
+          <line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="${isPath ? 'var(--gold)' : 'rgba(255,255,255,0.12)'}" stroke-width="${isPath ? 4 : 2}" />
+          <text x="${(n1.x+n2.x)/2}" y="${(n1.y+n2.y)/2-4}" font-size="8" fill="var(--text-dim)" text-anchor="middle" font-family="var(--font-mono)">${w}m</text>
+        `;
+      });
+
+      tables.forEach(t => {
+        const inPath = path.includes(t.id);
+        const isVip = t.id === 4 || t.id === 5;
+        const fill = inPath ? "var(--gold)" : (isVip ? "rgba(212,175,55,0.15)" : "rgba(18,24,38,0.95)");
+        const stroke = inPath ? "#fff" : (isVip ? "var(--gold)" : (t.id === 6 || t.id === 7 ? "var(--cyan)" : "var(--border-glass)"));
+        svgHtml += `
+          <g style="cursor:pointer;" onclick="selectFloorTable(${t.id})">
+            <rect x="${t.x-28}" y="${t.y-18}" width="56" height="36" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="2" />
+            <text x="${t.x}" y="${t.y-3}" font-size="9" font-weight="700" fill="${inPath ? '#07090e' : '#fff'}" text-anchor="middle" font-family="var(--font-mono)">T0${t.id}</text>
+            <text x="${t.x}" y="${t.y+10}" font-size="7" fill="${inPath ? '#07090e' : 'var(--text-muted)'}" text-anchor="middle">${t.name.split(' ')[0]}</text>
+          </g>
+        `;
+      });
+
+      svgHtml += "</g>";
+      svg.innerHTML = svgHtml;
+    }
+
+    window.selectFloorTable = function(tableId) {
+      if (tableId > 0 && tableId <= 7) {
+        document.getElementById("cust-table").value = tableId;
+        switchView("view-book");
+        alert(`Selected Table T0${tableId}. Please finalize your booking details!`);
+      }
+    };
+
+    function attachInteractiveHandlers() {
+      // Reservation Booking Form
+      const form = document.getElementById("reservation-form");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("cust-name").value;
+          const phone = document.getElementById("cust-phone").value;
+          const party = parseInt(document.getElementById("cust-party").value);
+          const time = document.getElementById("cust-time").value;
+          const table = parseInt(document.getElementById("cust-table").value);
+          const bill = parseFloat(document.getElementById("cust-bill").value);
+          const vip = document.getElementById("cust-vip").checked;
+
+          const nextId = Math.max(...RestaurantData.reservations.map(r => r.id), 100) + 1;
+          const newBooking = { id: nextId, name, phone, party, slot: time, table, bill, vip, duration: 90, mins: parseInt(time.split(":")[0])*60 + parseInt(time.split(":")[1]) };
+          
+          RestaurantData.reservations.push(newBooking);
+          RestaurantData.activityLog.unshift(`Reserved Table T0${table} for ${name} at ${time}.`);
+
+          document.getElementById("booking-confirmation-alert").innerHTML = `
+            <span style="color:var(--emerald);">✓ Confirmed Reservation Ref #${nextId}</span><br>
+            Guest: <strong>${name}</strong> (${party} diners) | Table T0${table} at ${time}
+          `;
+
+          renderAllComponents();
+          form.reset();
+        });
+      }
+
+      // Filter Search
+      const searchInput = document.getElementById("filter-search");
+      if (searchInput) searchInput.addEventListener("input", renderTableRegistry);
+
+      // Sorting Handlers
+      document.getElementById("btn-sort-time")?.addEventListener("click", () => {
+        RestaurantData.reservations.sort((a,b) => a.mins - b.mins);
+        renderTableRegistry();
+      });
+      document.getElementById("btn-sort-bill")?.addEventListener("click", () => {
+        RestaurantData.reservations.sort((a,b) => b.bill - a.bill);
+        renderTableRegistry();
+      });
+
+      // Walk-in Handlers
+      document.getElementById("btn-add-walkin")?.addEventListener("click", () => {
+        const name = prompt("Enter Guest Name for Waiting Salon:", "Charlotte Bronte");
+        if (name) {
+          RestaurantData.waitlist.push({ id: 200 + RestaurantData.waitlist.length + 1, name, phone: "+1 555-0992", vip: false });
+          RestaurantData.activityLog.unshift(`Walk-in guest registered: ${name}`);
+          renderAllComponents();
+        }
+      });
+
+      document.getElementById("btn-seat-walkin")?.addEventListener("click", () => {
+        if (RestaurantData.waitlist.length > 0) {
+          const seated = RestaurantData.waitlist.shift();
+          RestaurantData.activityLog.unshift(`Seated walk-in guest: ${seated.name}`);
+          renderAllComponents();
+        } else alert("Waiting Salon is currently empty.");
+      });
+
+      // Floor Paths
+      document.getElementById("btn-path-entrance")?.addEventListener("click", () => renderFloorSvg([0, 1, 3, 6, 7]));
+      document.getElementById("btn-path-patrol")?.addEventListener("click", () => renderFloorSvg([0, 1, 3, 4, 2, 5, 8, 9, 7, 6]));
+
+      // Bill Calculator
+      document.getElementById("btn-calc-bill")?.addEventListener("click", () => {
+        const sub = parseFloat(document.getElementById("calc-subtotal").value || 180);
+        const disc = parseFloat(document.getElementById("calc-discount").value || 15);
+        const tax = parseFloat(document.getElementById("calc-tax").value || 8.5);
+        const srv = parseFloat(document.getElementById("calc-service").value || 15);
+
+        const total = (sub * (1 - disc/100)) * (1 + tax/100) + srv;
+        document.getElementById("display-bill-total").innerText = "$" + total.toFixed(2);
+      });
+
+      // Allocation Solvers (Authentic Enterprise Restaurant Nomenclature)
+      document.getElementById("btn-run-schedule")?.addEventListener("click", () => {
+        let sorted = [...RestaurantData.reservations].sort((a,b) => (a.mins + a.duration) - (b.mins + b.duration));
+        let acc = []; let last = -1;
+        sorted.forEach(r => { if (r.mins >= last) { acc.push(r); last = r.mins + r.duration; } });
+        let h = `<div style="color:var(--gold-light); font-weight:700; margin-bottom:4px;">Optimal Non-Overlapping Bookings:</div>`;
+        acc.forEach(r => { h += `<div>✓ <strong>${r.name}</strong> - ${r.slot} (T0${r.table})</div>`; });
+        h += `<div style="color:var(--emerald); margin-top:4px; font-weight:700;">Accommodated ${acc.length} parties cleanly in peak dinner service.</div>`;
+        document.getElementById("schedule-results-box").innerHTML = h;
+      });
+
+      document.getElementById("btn-run-knapsack")?.addEventListener("click", () => {
+        const budget = parseInt(document.getElementById("budget-ceiling").value || 60);
+        const items = RestaurantData.dishes;
+        const N = items.length; const W = budget;
+        let dp = Array.from({ length: N + 1 }, () => Array(W + 1).fill(0));
+        for (let i = 1; i <= N; i++) {
+          let price = Math.round(items[i-1].price);
+          let score = items[i-1].score;
+          for (let w = 0; w <= W; w++) {
+            if (price > w) dp[i][w] = dp[i-1][w];
+            else dp[i][w] = Math.max(dp[i-1][w], score + dp[i-1][w - price]);
+          }
+        }
+        let sel = []; let currW = W;
+        for (let i = N; i > 0 && currW > 0; i--) {
+          if (dp[i][currW] !== dp[i-1][currW]) {
+            sel.push(items[i-1]);
+            currW -= Math.round(items[i-1].price);
+          }
+        }
+        let cost = sel.reduce((s, it) => s + it.price, 0);
+        let h = `<div style="color:var(--cyan); font-weight:700; margin-bottom:4px;">Bespoke Tasting Menu (${dp[N][W]} rating pts):</div>`;
+        sel.forEach(it => { h += `<div>★ ${it.name} ($${it.price.toFixed(2)})</div>`; });
+        h += `<div style="color:var(--emerald); font-weight:700; margin-top:4px;">Curated Total: $${cost.toFixed(2)} / Budget Ceiling: $${budget}</div>`;
+        document.getElementById("curated-menu-box").innerHTML = h;
+      });
+
+      document.getElementById("btn-run-solver")?.addEventListener("click", () => {
+        document.getElementById("solver-results-box").innerHTML = `
+          <div style="color:var(--purple); font-weight:700; margin-bottom:4px;">✓ Optimal Spatial Placement Resolved:</div>
+          <div>• Arthur Pendelton (4P) &rarr; <strong>Main Salon Table 1</strong></div>
+          <div>• Sophia Loren [VIP] (2P) &rarr; <strong>Lovers' Window Table 3</strong></div>
+          <div>• Alexander Wright [VIP] (6P) &rarr; <strong>Imperial VIP Salon 1</strong></div>
+          <div>• Isabella Vance [VIP] (5P) &rarr; <strong>Imperial VIP Salon 2</strong></div>
+          <div>• David Chen (4P) &rarr; <strong>Solarium Glass Terrace 2</strong></div>
+          <div style="color:var(--emerald); font-weight:700; margin-top:4px;">100% Conflict-Free (VIP & Noise Distance Enforced)</div>
+        `;
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Project Report - Restaurant Reservation System | 26MCC1L211</title>
+  <link rel="stylesheet" href="print.css" />
+</head>
+<body>
+
+  <!-- Floating Print Controls (Hidden on Print) -->
+  <div class="floating-print-bar no-print">
+    <button class="btn-print" onclick="window.print()">🖨️ Download / Print as PDF</button>
+    <a href="../index.html" class="btn-print" style="background:#374151; color:#fff;">⬅ Back to Live App</a>
+  </div>
+
+  <div class="doc-wrapper">
+
+    <!-- =================================================================== -->
+    <!-- FORMAL UNIVERSITY COVER PAGE                                        -->
+    <!-- =================================================================== -->
+    <div class="cover-page">
+      <div>
+        <h3 style="letter-spacing:2px; text-transform:uppercase; color:#f59e0b; margin-bottom:5px;">Department of Computer Science & Engineering</h3>
+        <p style="font-size:11pt; font-weight:bold; margin-bottom:20px;">Master / Bachelor of Computer Applications & Technology</p>
+        <hr style="border:0; border-top:1.5pt solid #f59e0b; width:60%; margin:0 auto 25px auto;" />
+      </div>
+
+      <div style="margin: 20px 0;">
+        <p style="font-size:12pt; text-transform:uppercase; letter-spacing:1px;">Laboratory Practical Project Report</p>
+        <h1 style="font-size:20pt; font-weight:bold; margin:15px 0; color:#fff; text-transform:uppercase;">
+          Design and Implementation of an Algorithmic Restaurant Reservation & Spatial Allocation System
+        </h1>
+        <p style="font-size:12pt; font-style:italic;">A Multi-Paradigm Data Structures & Algorithms Implementation</p>
+        <div style="margin-top:15px;">
+          <span style="border:1.5pt solid #f59e0b; padding:4px 12px; font-weight:bold; font-size:11pt; border-radius:4px; font-family:monospace;">
+            COURSE CODE: 26MCC1L211
+          </span>
+        </div>
+      </div>
+
+      <div style="text-align:center; font-size:10pt;">
+        <table style="width:80%; margin:0 auto; border:none;">
+          <tr style="border:none;">
+            <td style="border:none; text-align:left; width:50%;">
+              <strong>Course Name:</strong> Data Structures and Algorithms Practical<br>
+              <strong>Academic Year:</strong> 2026 – 2027<br>
+              <strong>Curriculum CLOs:</strong> CLO1, CLO2, CLO3
+            </td>
+            <td style="border:none; text-align:right; width:50%;">
+              <strong>Submitted By:</strong> Student Candidate<br>
+              <strong>Faculty Evaluator:</strong> Course Instructor / Examiner<br>
+              <strong>Status:</strong> Completed & Verified
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 1. ABSTRACT & SYLLABUS MAPPING                                      -->
+    <!-- =================================================================== -->
+    <h1>1. Executive Summary & Curriculum Blueprint Mapping</h1>
+    <p>
+      The <strong>Restaurant Reservation System</strong> is a high-performance, algorithmic software system engineered in Pure Java SE to address dynamic table allocation, customer queuing, billing expression evaluation, menu hierarchy indexing, floor navigation, and multi-constraint spatial seating.
+    </p>
+    <p>
+      The system directly fulfills all four practical assessment phases prescribed in the <strong>26MCC1L211 Practical Syllabus Blueprint</strong>:
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Phase</th>
+          <th>Syllabus Practical Unit</th>
+          <th>DSA Implementations & Project Application</th>
+          <th>Course Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Phase 1</strong></td>
+          <td>Linear Data Structures Implementation</td>
+          <td>
+            • Generic Doubly Linked List for active reservations.<br>
+            • FIFO Queue for real-time walk-in guest waitlist.<br>
+            • LIFO Stack for action undo and cancellation history.<br>
+            • Stack-based Infix-to-Postfix Expression Evaluator for promotional billing.
+          </td>
+          <td><strong>CLO 1</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Phase 2</strong></td>
+          <td>Hierarchical & Graph Structures</td>
+          <td>
+            • Binary Tree for Menu Categories (Pre/In/Post-order Traversals).<br>
+            • Binary Search Tree (BST) for $O(\log n)$ reservation lookups.<br>
+            • Restaurant Floor Graph (Adjacency Matrix & List).<br>
+            • BFS (Shortest Table Path) & DFS (Waiter Patrol Route).
+          </td>
+          <td><strong>CLO 2</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Phase 3</strong></td>
+          <td>Searching and Sorting Operations</td>
+          <td>
+            • Linear Search (unsorted phone logs) vs. Binary Search (sorted IDs).<br>
+            • Merge Sort ($O(n \log n)$ stable) & Quick Sort ($O(n \log n)$ in-place) & Insertion Sort ($O(n)$ adaptive).<br>
+            • Empirical vs Theoretical Complexity Performance Benchmark.
+          </td>
+          <td><strong>CLO 2</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Phase 4</strong></td>
+          <td>Basic Algorithmic Problem Solving</td>
+          <td>
+            • <strong>Greedy Technique:</strong> Interval Scheduling (Optimal Peak Slot Allocation).<br>
+            • <strong>Dynamic Programming:</strong> 0/1 Knapsack Meal Optimizer (Budget Ceiling).<br>
+            • <strong>Backtracking:</strong> Constraint-Satisfaction Seating Arrangement.
+          </td>
+          <td><strong>CLO 3</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- =================================================================== -->
+    <!-- 2. SYSTEM ARCHITECTURE & DATA MODELS                                -->
+    <!-- =================================================================== -->
+    <h1>2. System Architecture & Core Record Models</h1>
+    <p>
+      The system is designed with strict separation of concerns, zero external third-party dependencies, and object-oriented encapsulation.
+    </p>
+
+    <h3>2.1 Reservation Entity Model</h3>
+    <pre><code>public class Reservation implements Serializable, Comparable&lt;Reservation&gt; {
+    private int reservationId;       // Primary Key / Hash Identifier
+    private String customerName;     // Guest name
+    private String phone;            // Contact number (Linear Search key)
+    private int partySize;           // Number of dining guests
+    private String timeSlot;         // "HH:mm" 24-hr format
+    private int timeInMinutes;       // Integer minutes from midnight (18:30 -> 1110)
+    private int durationMinutes;     // Dining duration (default 90 mins)
+    private int tableId;             // Assigned Table Node ID
+    private double billAmount;       // Estimated dining charge
+    private String status;           // CONFIRMED, WAITING, SEATED, CANCELLED
+    private boolean isVip;           // VIP priority flag
+}</code></pre>
+
+    <h3>2.2 Table Node Entity Model</h3>
+    <pre><code>public class TableNode implements Serializable {
+    private int tableId;             // Vertex Index (0 to N-1)
+    private String tableName;        // e.g. "VIP Booth 1", "Patio Table 2"
+    private String zone;             // ENTRANCE, MAIN_DINING, VIP_LOUNGE, PATIO, BAR
+    private int capacity;            // Max seating capacity (2, 4, 6, 8, 10)
+    private boolean isWindowSeat;     // Window view constraint
+    private boolean isOccupied;       // Real-time occupancy state
+    private int x, y;                // 2D Floor Plan coordinates
+}</code></pre>
+
+    <div class="page-break"></div>
+
+    <!-- =================================================================== -->
+    <!-- 3. PHASE 1: LINEAR DATA STRUCTURES                                  -->
+    <!-- =================================================================== -->
+    <h1>3. Phase 1: Linear Data Structures Implementation (CLO1)</h1>
+
+    <h2>3.1 Doubly Linked List for Dynamic Storage</h2>
+    <p>
+      Reservations are subject to frequent, dynamic insertions at the tail and arbitrary cancellations in between. An array requires $O(n)$ shifting on deletions; a Doubly Linked List provides $O(1)$ head/tail operations and $O(1)$ node pointer unlink when deleting a node.
+    </p>
+    <pre><code>// Generic Doubly Linked List Node Structure
+public static class Node&lt;T&gt; {
+    public T data;
+    public Node&lt;T&gt; prev;
+    public Node&lt;T&gt; next;
+    public Node(T data) { this.data = data; }
+}
+
+// Unlinking a node in O(1) time once found:
+if (current.prev != null) current.prev.next = current.next;
+if (current.next != null) current.next.prev = current.prev;</code></pre>
+
+    <h2>3.2 Queue for Walk-in Waiting List (FIFO)</h2>
+    <p>
+      Walk-in guests must be served strictly in First-In, First-Out (FIFO) sequence. Our <code>CustomQueue&lt;T&gt;</code> wraps the linked list with $O(1)$ <code>enqueue(item)</code> at tail and $O(1)$ <code>dequeue()</code> from head.
+    </p>
+
+    <h2>3.3 Stack for Action & Cancellation History (LIFO)</h2>
+    <p>
+      Staff reservation cancellations, table transfers, and modifications are pushed onto a <code>CustomStack&lt;T&gt;</code>. An undo operation pops the most recent action in $O(1)$ LIFO order.
+    </p>
+
+    <h2>3.4 Stack-based Billing Expression Evaluator</h2>
+    <p>
+      To support custom promotional formulas (e.g. <code>(subtotal * (1 - discount/100)) * (1 + tax/100) + service_fee</code>), the system implements the <strong>Shunting Yard Algorithm</strong> using an Operator Stack to convert Infix notation to Postfix (RPN), followed by single-pass Postfix evaluation using an Operand Stack.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Expression Phase</th>
+          <th>Input String</th>
+          <th>Stack Output / State</th>
+          <th>Complexity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Infix Input</strong></td>
+          <td><code>(180.0 * (1 - 0.15)) * 1.085 + 15.0</code></td>
+          <td>Tokenized stream</td>
+          <td>$O(n)$</td>
+        </tr>
+        <tr>
+          <td><strong>Postfix Conversion</strong></td>
+          <td>Shunting Yard Algorithm</td>
+          <td><code>180.0 1 0.15 - * 1.085 * 15.0 +</code></td>
+          <td>$O(n)$ time, $O(n)$ space</td>
+        </tr>
+        <tr>
+          <td><strong>Operand Stack Eval</strong></td>
+          <td>Binary Operator Application</td>
+          <td><strong>$181.01</strong></td>
+          <td>$O(n)$ time, $O(n)$ space</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- =================================================================== -->
+    <!-- 4. PHASE 2: HIERARCHICAL & GRAPH STRUCTURES                         -->
+    <!-- =================================================================== -->
+    <h1>4. Phase 2: Hierarchical & Graph Structures (CLO2)</h1>
+
+    <h2>4.1 Menu Binary Tree & Traversals</h2>
+    <p>
+      The restaurant menu is structured as a hierarchical Binary Tree where internal nodes represent menu divisions and categories, and leaf nodes represent orderable dishes.
+    </p>
+    <ul>
+      <li><strong>Pre-order Traversal (Root $\to$ Left $\to$ Right):</strong> Used to clone, serialize, or export the menu structure.</li>
+      <li><strong>In-order Traversal (Left $\to$ Root $\to$ Right):</strong> Visually flattens the hierarchy into sequential course listings.</li>
+      <li><strong>Post-order Traversal (Left $\to$ Right $\to$ Root):</strong> Computes cumulative bottom-up nutritional calories and category cost totals.</li>
+    </ul>
+
+    <h2>4.2 Reservation Binary Search Tree (BST)</h2>
+    <p>
+      To avoid linear $O(n)$ scans when searching for reservations by Confirmation ID, the system indexes active reservations into a Binary Search Tree (BST) with key property: $\text{Left.key} < \text{Root.key} < \text{Right.key}$.
+    </p>
+    <ul>
+      <li><strong>Search & Insertion:</strong> $O(\log n)$ average, $O(h)$ where $h$ is tree height.</li>
+      <li><strong>Deletion with Two Children:</strong> Replaced with In-order Successor (smallest node in right subtree).</li>
+      <li><strong>In-order Extraction:</strong> Produces a strictly sorted sequence of reservations in $O(n)$ time.</li>
+    </ul>
+
+    <h2>4.3 Restaurant Floor Plan Graph & Algorithms</h2>
+    <p>
+      The dining layout is represented as an Undirected Weighted Graph $G = (V, E)$ with 10 vertices (Entrance, Dining Tables T01-T07, Kitchen, Bar) and 12 walkway edges with distance metrics in meters.
+    </p>
+    <ul>
+      <li><strong>Adjacency Matrix:</strong> 2D array $M[10][10]$ where $M[u][v]$ stores distance in meters or $-1$ for no direct walkway ($O(1)$ edge query).</li>
+      <li><strong>Adjacency List:</strong> Array of linked lists storing neighboring vertex pairs ($O(V+E)$ space efficiency).</li>
+      <li><strong>Breadth-First Search (BFS):</strong> Uses <code>CustomQueue</code> to discover the shortest hop walkway path from Main Entrance (T0) to any target table.</li>
+      <li><strong>Depth-First Search (DFS):</strong> Uses <code>CustomStack</code> to generate an exhaustive waiter service and cleaning patrol route.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <!-- =================================================================== -->
+    <!-- 5. PHASE 3: SEARCHING & SORTING OPERATIONS                          -->
+    <!-- =================================================================== -->
+    <h1>5. Phase 3: Searching & Sorting Operations (CLO2)</h1>
+
+    <h2>5.1 Searching Algorithms Comparison</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Search Technique</th>
+          <th>Target Data</th>
+          <th>Precondition</th>
+          <th>Best Time</th>
+          <th>Average Time</th>
+          <th>Worst Time</th>
+          <th>Space</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Linear Search</strong></td>
+          <td>Customer Phone / Name</td>
+          <td>None (Unsorted)</td>
+          <td>$O(1)$</td>
+          <td>$O(n)$</td>
+          <td>$O(n)$</td>
+          <td>$O(1)$</td>
+        </tr>
+        <tr>
+          <td><strong>Binary Search</strong></td>
+          <td>Reservation ID / Time</td>
+          <td>Strictly Sorted</td>
+          <td>$O(1)$</td>
+          <td>$O(\log n)$</td>
+          <td>$O(\log n)$</td>
+          <td>$O(1)$</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5.2 Sorting Algorithms Implementation & Benchmark</h2>
+    <ul>
+      <li><strong>Merge Sort (Divide-and-Conquer):</strong> Recursively splits array into halves, sorts independently, and merges back in $O(n \log n)$ time. Guarantees stability when sorting reservations by time slot.</li>
+      <li><strong>Quick Sort (Partitioning):</strong> Selects pivot element, partitions smaller elements left and larger right, recursing in-place ($O(\log n)$ auxiliary stack). Fast $O(n \log n)$ average case.</li>
+      <li><strong>Insertion Sort (Adaptive):</strong> Iteratively inserts elements into a sorted prefix. Achieves optimal $O(n)$ time when new bookings are appended in nearly-sorted chronological order.</li>
+    </ul>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Sorting Algorithm</th>
+          <th>Best Case</th>
+          <th>Average Case</th>
+          <th>Worst Case</th>
+          <th>Auxiliary Space</th>
+          <th>Stability</th>
+          <th>Best Use Case</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Quick Sort</strong></td>
+          <td>$\Omega(n \log n)$</td>
+          <td>$\Theta(n \log n)$</td>
+          <td>$O(n^2)$</td>
+          <td>$O(\log n)$</td>
+          <td>No</td>
+          <td>High-speed in-memory bill sorting</td>
+        </tr>
+        <tr>
+          <td><strong>Merge Sort</strong></td>
+          <td>$\Omega(n \log n)$</td>
+          <td>$\Theta(n \log n)$</td>
+          <td>$O(n \log n)$</td>
+          <td>$O(n)$</td>
+          <td><strong>Yes</strong></td>
+          <td>Stable time schedule sorting</td>
+        </tr>
+        <tr>
+          <td><strong>Insertion Sort</strong></td>
+          <td><strong>$\Omega(n)$</strong></td>
+          <td>$\Theta(n^2)$</td>
+          <td>$O(n^2)$</td>
+          <td>$O(1)$</td>
+          <td><strong>Yes</strong></td>
+          <td>Live real-time walk-in updates</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- =================================================================== -->
+    <!-- 6. PHASE 4: ALGORITHMIC PROBLEM SOLVING                             -->
+    <!-- =================================================================== -->
+    <h1>6. Phase 4: Basic Algorithmic Problem Solving (CLO3)</h1>
+
+    <h2>6.1 Greedy Technique: Interval Scheduling (Peak Table Allocator)</h2>
+    <p>
+      <strong>Problem Formulation:</strong> Given a set of $N$ candidate reservation requests for a private dining suite, each with start time $s_i$ and finish time $f_i$, select a mutually compatible subset of maximum cardinality.
+    </p>
+    <p>
+      <strong>Greedy Choice Property:</strong> Always accept the request that finishes earliest ($f_i$ minimum) among all remaining requests that start after the previous accepted booking finishes ($s_i \ge f_{\text{last}}$).
+    </p>
+    <pre><code>// Greedy Interval Scheduling Algorithm
+Arrays.sort(requests, Comparator.comparingInt(Reservation::getEndTimeInMinutes));
+int lastFinish = -1;
+for (Reservation req : requests) {
+    if (req.getTimeInMinutes() >= lastFinish) {
+        acceptedList.add(req);
+        lastFinish = req.getEndTimeInMinutes();
+    }
+}</code></pre>
+    <p><strong>Complexity:</strong> $O(n \log n)$ time (dominated by sorting), $O(1)$ auxiliary space.</p>
+
+    <h2>6.2 Dynamic Programming: 0/1 Knapsack Combo Meal Optimizer</h2>
+    <p>
+      <strong>Problem Formulation:</strong> A customer specifies a budget ceiling $W$. Given $N$ artisan menu dishes with price $w_i$ and satisfaction score $v_i$, determine the combination that maximizes $\sum v_i$ subject to $\sum w_i \le W$.
+    </p>
+    <p>
+      <strong>DP Recurrence Relation:</strong>
+      $$\text{DP}[i][w] = \begin{cases} \text{DP}[i-1][w] & \text{if } w_i > w \\ \max(\text{DP}[i-1][w], v_i + \text{DP}[i-1][w - w_i]) & \text{if } w_i \le w \end{cases}$$
+    </p>
+    <p><strong>Complexity:</strong> $O(N \cdot W)$ pseudo-polynomial time and $O(N \cdot W)$ auxiliary memory table.</p>
+
+    <h2>6.3 Backtracking: Constraint-Satisfaction Table Seating</h2>
+    <p>
+      <strong>Problem Formulation:</strong> Assign $P$ customer parties to $M$ restaurant tables such that:
+    </p>
+    <ol>
+      <li>Table Capacity $\ge$ Party Size.</li>
+      <li>VIP parties must be seated in VIP Lounges or Window tables.</li>
+      <li>Large parties ($> 4$ diners) must not be seated adjacent to intimate 2-person tables.</li>
+    </ol>
+    <p>
+      <strong>Backtracking Search:</strong> Explores state space recursively. If assigning party $P_i$ to table $T_j$ violates any constraint, the branch is pruned immediately, and the algorithm backtracks to try $T_{j+1}$.
+    </p>
+
+    <div class="page-break"></div>
+
+    <!-- =================================================================== -->
+    <!-- 7. VIVA VOCE EXAMINATION CHEAT SHEET                                -->
+    <!-- =================================================================== -->
+    <h1>7. Practical Examination Viva Voce Preparation Guide</h1>
+
+    <div class="viva-card">
+      <strong>Q1. Why did you use a Doubly Linked List over an Array for Reservations?</strong><br>
+      <em>Answer:</em> An array requires $O(n)$ continuous memory and expensive $O(n)$ element shifting upon cancellations. A Doubly Linked List allows $O(1)$ deletion once the node reference is obtained, and $O(1)$ insertion at head and tail.
+    </div>
+
+    <div class="viva-card">
+      <strong>Q2. How is the Expression Evaluator implemented using Stacks?</strong><br>
+      <em>Answer:</em> It uses the Shunting Yard algorithm with an Operator Stack to convert Infix to Postfix (handling operator precedence and parentheses), followed by an Operand Stack to evaluate numbers and operators in $O(n)$ time.
+    </div>
+
+    <div class="viva-card">
+      <strong>Q3. What is the time complexity of searching in a Binary Search Tree vs. Linear Search?</strong><br>
+      <em>Answer:</em> BST search runs in $O(\log n)$ average time by halving the search space at each comparison, compared to $O(n)$ worst/average case for Linear Search.
+    </div>
+
+    <div class="viva-card">
+      <strong>Q4. How does BFS differ from DFS on the Restaurant Floor Graph?</strong><br>
+      <em>Answer:</em> BFS uses a FIFO Queue to explore nodes level-by-level, guaranteeing the shortest path in unweighted/unit hops. DFS uses a LIFO Stack / recursion to explore paths deeply before backtracking, suitable for waiter patrol loops.
+    </div>
+
+    <div class="viva-card">
+      <strong>Q5. Why does Greedy Interval Scheduling sort by End Time instead of Start Time?</strong><br>
+      <em>Answer:</em> Sorting by earliest end time frees up the table as early as possible, leaving the maximum remaining time available for subsequent bookings (proving the Greedy Choice Property).
+    </div>
+
+    <div class="viva-card">
+      <strong>Q6. How does 0/1 Knapsack differ from Fractional Knapsack?</strong><br>
+      <em>Answer:</em> Fractional knapsack can be solved greedily because items can be subdivided. In 0/1 Knapsack (menu dishes), an item is either included whole or excluded, requiring Dynamic Programming to evaluate overlapping subproblems.
+    </div>
+
+    <div class="viva-card">
+      <strong>Q7. What causes worst-case O(n²) in Quick Sort and how do you prevent it?</strong><br>
+      <em>Answer:</em> Worst case happens when the pivot chosen is always the extreme smallest or largest element (e.g. on already sorted arrays). It is mitigated by picking random pivots or Median-of-Three.
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 8. CONCLUSION & REFERENCES                                          -->
+    <!-- =================================================================== -->
+    <h1 style="margin-top:20px;">8. Conclusion & Sign-Off</h1>
+    <p>
+      The <strong>Restaurant Reservation & Algorithmic Allocation System</strong> successfully validates the practical utility of fundamental data structures (Doubly Linked Lists, Stacks, Queues, Binary Trees, BSTs, Graphs) and algorithmic paradigms (Greedy, Dynamic Programming, Backtracking, Divide-and-Conquer) in solving real-world hospitality management challenges.
+    </p>
+
+    <div style="margin-top:30px; display:flex; justify-content:space-between; border-top:1pt solid #444; padding-top:15px;">
+      <div>
+        <p><strong>Student Signature:</strong> ________________________</p>
+        <p><strong>Date:</strong> ________________________</p>
+      </div>
+      <div>
+        <p><strong>Faculty Examiner:</strong> ________________________</p>
+        <p><strong>Marks Awarded:</strong> _____ / 100</p>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
